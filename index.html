@@ -450,19 +450,22 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
 <section class="gutter" id="appli">
   <div class="appli">
     <div>
-      <p class="eyebrow">En préparation</p>
+      <p class="eyebrow">Première version</p>
       <h2 style="font-size:clamp(28px,4.4vw,44px);line-height:1.16;margin-bottom:18px">Kaika, l’application</h2>
-      <p class="lede" style="margin-bottom:26px">Le carnet continue ailleurs&nbsp;: quelque chose qui grandit un peu chaque jour, et une muse qui accompagne.</p>
+      <p class="lede" style="margin-bottom:26px">Le carnet continue ailleurs&nbsp;: une branche de cerisier qui fleurit un peu chaque jour, et quatre-vingt-dix jours pour éclore.</p>
       <ul>
         <li>Les mêmes défis, en version pleine ou en version douce</li>
-        <li>Un monde qui pousse au rythme des jours traversés</li>
-        <li>Des fleurs rares, dont le sens rejoint ta quête</li>
-        <li>Une muse qui parle, et ne juge rien</li>
+        <li>Une branche qui fleurit au rythme des jours traversés</li>
+        <li>Douze fleurs rares, dont le sens rejoint ta quête</li>
+        <li>Ni score, ni niveau, ni série à ne pas casser</li>
       </ul>
+      <div class="hero-actions" style="margin-top:30px">
+        <a class="btn plein" href="kaika.html">Ouvrir Kaika</a>
+      </div>
     </div>
     <div class="encart">
-      <p class="eyebrow">Pas encore de date</p>
-      <p>L’application se construit lentement, comme le reste. Elle sortira quand elle sera juste, pas quand le calendrier le demandera.</p>
+      <p class="eyebrow">Gratuite, sans compte</p>
+      <p>Elle s’ouvre dans le navigateur, et s’ajoute à l’écran d’accueil du téléphone depuis le menu de partage. Ce que tu y écris reste sur ton appareil&nbsp;: rien n’est envoyé nulle part.</p>
     </div>
   </div>
 </section>
@@ -646,5 +649,8 @@ document.getElementById('fil-grille').innerHTML = FIL.map(([f,nom,leg]) => `
 })();
 </script>
 
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie, sans suivi individuel -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+ data-cf-beacon='{"token": "b2eade3a26e349dda7f13492d6aa15f8"}'></script>
 </body>
 </html>

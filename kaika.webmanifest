@@ -1,0 +1,30 @@
+{
+ "name": "Kaika · 90 jours pour éclore",
+ "short_name": "Kaika",
+ "description": "Kaika, l'application des carnets d'Amy Awen : quatre-vingt-dix jours pour éclore, trois défis à ton rythme, et une branche de cerisier qui fleurit jour après jour.",
+ "lang": "fr",
+ "start_url": "kaika.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FBF1EE",
+ "theme_color": "#FBF1EE",
+ "icons": [
+  {
+   "src": "kaika-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "kaika-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "kaika-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

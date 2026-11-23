@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kaika · 90 jours pour éclore</title>
+<meta name="description" content="Kaika, l'application des carnets d'Amy Awen : quatre-vingt-dix jours pour éclore, trois défis à ton rythme, et une branche de cerisier qui fleurit jour après jour.">
+<link rel="canonical" href="https://amyawen-carnets.github.io/kaika.html">
+<meta name="theme-color" content="#FBF1EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1419" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kaika">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="kaika-180.png">
+<link rel="icon" href="kaika-192.png">
+<link rel="manifest" href="kaika.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kaika · 90 jours pour éclore">
+<meta property="og:description" content="Kaika, l'application des carnets d'Amy Awen : quatre-vingt-dix jours pour éclore, trois défis à ton rythme, et une branche de cerisier qui fleurit jour après jour.">
+<meta property="og:url" content="https://amyawen-carnets.github.io/kaika.html">
+<meta property="og:image" content="https://amyawen-carnets.github.io/kaika-512.png">
+<style>:root{padding-top:0;padding-bottom:0}</style>
+</head>
+<body style="margin:0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@400;700&display=swap">
+
+<style>
+/* Kaika — l'aube sur le Fuji : un fond de papier washi, de l'encre, et une branche
+   de cerisier qui se couvre de fleurs à mesure que les jours passent. */
+:root{
+  --papier:#FBF1EE;      /* le washi */
+  --papier-2:#F3E3DE;    /* les surfaces posées dessus */
+  --encre:#2E2227;       /* le texte */
+  --encre-doux:#7A6A6E;  /* le texte secondaire */
+  --rose:#E0B9AE;        /* le cadre, les filets */
+  --sakura:#D98C84;      /* l'accent : la fleur */
+  --sakura-pale:#F0CFC9;
+  --prune:#5B3A50;       /* le fond profond, le ciel */
+  --or:#C9A24A;
+  --feuille:#8FA07C;     /* le vert des feuilles */
+  --f-titre:"Marcellus",Georgia,"Times New Roman",serif;
+  --f-texte:"Spectral",Georgia,serif;
+  --f-label:"Lato","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --papier:#1C1419; --papier-2:#2A1E26; --encre:#F3E3DE; --encre-doux:#B49CA4;
+  --rose:#5B3A50; --sakura:#E0A49C; --sakura-pale:#6B4150; --prune:#120C10;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --papier:#1C1419; --papier-2:#2A1E26; --encre:#F3E3DE; --encre-doux:#B49CA4;
+  --rose:#5B3A50; --sakura:#E0A49C; --sakura-pale:#6B4150; --prune:#120C10;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--f-texte);font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.wrap{
+  max-width:560px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:0 120px;
+}
+h1,h2,h3{font-family:var(--f-titre);font-weight:400;text-wrap:balance;margin:0}
+.label{font-family:var(--f-label);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--encre-doux)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ─── pétales ─────────────────────────────────────────────── */
+#petales{position:fixed;inset:0;pointer-events:none;z-index:3}
+
+/* ─── en-tête ─────────────────────────────────────────────── */
+.tete{padding-block:26px 10px;text-align:center;position:relative}
+.tete h1{font-size:34px;letter-spacing:.06em}
+.tete .kanji{font-size:15px;color:var(--sakura);letter-spacing:.3em;display:block;margin-top:2px}
+.jour{margin-top:14px;font-family:var(--f-label);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--encre-doux)}
+
+/* ─── la branche ──────────────────────────────────────────── */
+.scene{position:relative;margin:4px -18px 0;height:235px;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%}
+.ciel{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 72% 8%, rgba(217,140,132,.26), transparent 62%),
+  radial-gradient(100% 70% at 12% 100%, rgba(201,162,74,.14), transparent 60%);
+  pointer-events:none}
+
+/* ─── cartes ──────────────────────────────────────────────── */
+.carte{
+  background:var(--papier-2);border:1px solid var(--rose);
+  border-radius:3px;padding:20px 20px 22px;margin-top:18px;position:relative;
+}
+.carte.creux{background:transparent}
+.carte > .label{display:block;margin-bottom:9px}
+.cit{font-style:italic;font-size:19px;line-height:1.5;margin:0}
+.cit-src{display:block;margin-top:10px;font-family:var(--f-label);font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--encre-doux);font-style:normal}
+
+/* ─── les trois feuilles ──────────────────────────────────── */
+.branches{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.br{display:flex;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid var(--rose)}
+.br:last-child{border-bottom:0}
+.br-txt{flex:1;min-width:0}
+.br-nom{font-size:17px;line-height:1.3}
+.br-act{font-size:13.5px;color:var(--encre-doux);line-height:1.45;margin-top:3px}
+.feuille{flex:0 0 54px;width:54px;height:54px;position:relative;border-radius:50%;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.feuille:active{transform:scale(.9)}
+.feuille svg{width:100%;height:100%;overflow:visible}
+.fe-forme{transition:fill .45s ease, stroke .35s ease}
+.fe-etat{position:absolute;inset:auto 0 -3px;text-align:center;font-family:var(--f-label);
+  font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-doux)}
+
+/* ─── barre du bas ────────────────────────────────────────── */
+.barre{
+  position:fixed;left:0;right:0;bottom:0;z-index:4;
+  background:color-mix(in srgb, var(--papier) 92%, transparent);
+  backdrop-filter:blur(14px);border-top:1px solid var(--rose);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.barre-in{max-width:560px;margin:0 auto;display:flex;
+  padding-left:max(10px,env(safe-area-inset-left,0px));
+  padding-right:max(10px,env(safe-area-inset-right,0px))}
+.onglet{flex:1;padding:11px 4px 13px;text-align:center;color:var(--encre-doux);
+  font-family:var(--f-label);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  border-top:2px solid transparent;margin-top:-1px;transition:color .2s}
+.onglet svg{display:block;margin:0 auto 4px;width:21px;height:21px;opacity:.75;transition:opacity .2s}
+.onglet[aria-current="page"]{color:var(--sakura);border-top-color:var(--sakura)}
+.onglet[aria-current="page"] svg{opacity:1}
+
+/* ─── le jardin des fleurs ────────────────────────────────── */
+.fleurs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.fl{text-align:center;padding:12px 6px 14px;border:1px solid var(--rose);border-radius:3px;
+  background:var(--papier-2);min-width:0}
+.fl.dort{opacity:.42;background:transparent}
+.fl svg{width:100%;height:auto;max-width:76px;margin:0 auto;display:block}
+.fl-nom{font-size:12.5px;line-height:1.3;margin-top:8px}
+.fl-lieu{font-family:var(--f-label);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--encre-doux);margin-top:3px}
+
+/* ─── choix des défis ─────────────────────────────────────── */
+.cat{margin-top:22px}
+.cat > h3{font-size:19px;margin-bottom:2px}
+.opt{display:flex;align-items:flex-start;gap:13px;padding:12px 0;border-bottom:1px solid var(--rose);text-align:left;width:100%}
+.opt:last-child{border-bottom:0}
+.puce{flex:0 0 19px;width:19px;height:19px;margin-top:4px;border:1px solid var(--sakura);
+  border-radius:50%;position:relative;transition:background .2s}
+.opt[aria-pressed="true"] .puce{background:var(--sakura);box-shadow:inset 0 0 0 3px var(--papier-2)}
+.opt-nom{display:block;font-size:16.5px;line-height:1.3}
+.opt-d{display:block;font-size:13px;color:var(--encre-doux);margin-top:3px;line-height:1.45}
+.duree{font-family:var(--f-label);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--sakura);margin-left:7px;white-space:nowrap}
+
+.gros{display:block;width:100%;margin-top:26px;padding:15px;background:var(--sakura);
+  color:#FFF8F5;font-family:var(--f-label);font-size:12px;letter-spacing:.17em;
+  text-transform:uppercase;border-radius:2px;transition:opacity .2s}
+.gros[disabled]{opacity:.32;cursor:default}
+.lien{display:block;width:100%;margin-top:14px;text-align:center;font-family:var(--f-label);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-doux)}
+
+textarea{width:100%;min-height:96px;background:transparent;border:0;border-bottom:1px solid var(--rose);
+  color:inherit;font:inherit;font-size:16px;padding:6px 0 10px;resize:vertical;line-height:1.6}
+textarea:focus{outline:none;border-bottom-color:var(--sakura)}
+
+.mode{display:inline-flex;border:1px solid var(--rose);border-radius:2px;overflow:hidden;margin-top:10px}
+.mode button{padding:6px 13px;font-family:var(--f-label);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--encre-doux)}
+.mode button[aria-pressed="true"]{background:var(--sakura);color:#FFF8F5}
+
+/* ─── bilan ───────────────────────────────────────────────── */
+.reveal{text-align:center;padding:10px 0 4px}
+.reveal svg{width:150px;height:150px;margin:0 auto}
+@keyframes eclore{from{transform:scale(.3) rotate(-14deg);opacity:0}
+  to{transform:scale(1) rotate(0);opacity:1}}
+.eclot{animation:eclore 1.05s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes monte{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.monte{animation:monte .55s ease both}
+.monte:nth-child(2){animation-delay:.07s}
+.monte:nth-child(3){animation-delay:.14s}
+.monte:nth-child(4){animation-delay:.21s}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vide{text-align:center;color:var(--encre-doux);font-style:italic;padding:34px 10px}
+</style>
+
+<canvas id="petales" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="tete">
+    <h1>Kaika</h1><span class="kanji">開花</span>
+    <div class="jour" id="jourTxt"></div>
+  </header>
+  <div class="scene"><div class="ciel"></div><svg id="branche" viewBox="0 0 560 235" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+  <main id="vue"></main>
+</div>
+
+<footer class="wrap" style="padding-block:0 26px;text-align:center">
+  <a href="./" style="font-family:var(--f-label);font-size:10.5px;letter-spacing:.15em;
+     text-transform:uppercase;color:var(--encre-doux);text-decoration:none">Éditions Âme Management</a>
+</footer>
+
+<nav class="barre"><div class="barre-in" id="barre"></div></nav>
+
+<script>
+const D = {"defis":{"Bouger, danser, chanter":[{"nom":"Bouger chaque jour","jours":21,"pleine":"30 minutes d'un mouvement qui me fait plaisir","douce":"10 minutes de marche"},{"nom":"Danser une chanson","jours":21,"pleine":"Danser librement sur trois chansons, seule ou pas","douce":"Danser une chanson dans ma cuisine"},{"nom":"Chanter chaque jour","jours":21,"pleine":"Chanter 10 minutes à pleine voix (voiture, douche, chorale)","douce":"Chanter un refrain"},{"nom":"Apprendre une chorégraphie","jours":30,"pleine":"Apprendre une courte chorégraphie, un peu chaque jour","douce":"Répéter les huit premiers temps"},{"nom":"Renforcement doux","jours":30,"pleine":"15 minutes de yoga, de pilates ou de gainage","douce":"Trois postures tenues lentement"},{"nom":"Me déplacer à pied","jours":30,"pleine":"Faire un trajet du quotidien à pied ou à vélo","douce":"Descendre un arrêt plus tôt, ou me garer plus loin"},{"nom":"Le corps qui joue","jours":14,"pleine":"Un jeu physique : corde à sauter, hula hoop, ballon, trampoline","douce":"Une minute de corde à sauter ou de sauts"},{"nom":"Nager ou flotter","jours":30,"pleine":"Une séance d'eau : nager, aquagym, flotter","douce":"Prendre un bain chaud en conscience"}],"Dormir et me reposer":[{"nom":"Étirements du soir","jours":21,"pleine":"10 minutes d'étirements avant de dormir","douce":"Trois étirements lents"},{"nom":"Me coucher à heure fixe","jours":21,"pleine":"Me coucher à la même heure, à 30 minutes près","douce":"Me coucher avant minuit"},{"nom":"La lumière du matin","jours":21,"pleine":"10 minutes dehors, à la lumière naturelle, dans l'heure qui suit mon réveil","douce":"2 minutes à la fenêtre ouverte au réveil"},{"nom":"Une vraie sieste","jours":14,"pleine":"20 minutes de sieste ou de repos allongée","douce":"5 minutes les yeux fermés"},{"nom":"Une chambre pour dormir","jours":21,"pleine":"Pas d'écran dans la chambre","douce":"Le téléphone hors du lit"},{"nom":"Le rituel d'endormissement","jours":21,"pleine":"20 minutes calmes avant le lit : tisane, lecture, lumière douce","douce":"5 minutes de lumière douce"},{"nom":"Le carnet de nuit","jours":14,"pleine":"Vider ma tête sur papier avant de dormir : soucis et choses à faire","douce":"Une liste de trois choses pour demain"},{"nom":"Ma dernière tasse","jours":14,"pleine":"Pas de caféine après midi","douce":"Pas de caféine après 15 h"},{"nom":"Une pause sans rien faire","jours":21,"pleine":"10 minutes à ne rien faire, sans écran","douce":"2 minutes à la fenêtre"}],"Me nourrir":[{"nom":"Un repas en pleine attention","jours":14,"pleine":"Un repas complet, assise, sans écran, en goûtant vraiment","douce":"Les cinq premières bouchées en pleine attention"},{"nom":"Cuisiner le brut","jours":21,"pleine":"Préparer un plat à partir de produits bruts","douce":"Assembler un repas simple avec des produits frais"},{"nom":"Manger de saison","jours":30,"pleine":"Choisir chaque jour un fruit ou un légume de saison","douce":"Repérer un produit de saison au marché"},{"nom":"Plus de végétal","jours":30,"pleine":"Un légume à chaque repas et des légumineuses une fois par jour","douce":"Un légume dans la journée"},{"nom":"Un grand verre d'eau au réveil","jours":7,"pleine":"Un grand verre avant le café","douce":"Quelques gorgées en me levant"},{"nom":"Mes plantes aromatiques","jours":40,"pleine":"Cultiver deux ou trois aromatiques et en cuisiner chaque jour","douce":"En utiliser une fraîche dans un plat"},{"nom":"Le vivant dans mon bocal","jours":40,"pleine":"Entretenir un ferment : légumes lactofermentés, kéfir ou levain","douce":"Goûter un aliment fermenté"},{"nom":"Une recette nouvelle","jours":30,"pleine":"Cuisiner une recette jamais faite, une fois par semaine au moins","douce":"Lire une recette et noter les ingrédients"},{"nom":"Mon pique-nique","jours":14,"pleine":"Un repas dehors, préparé et pris en plein air","douce":"Un café ou un thé dehors"}],"Mon calme intérieur":[{"nom":"Respirer lentement","jours":14,"pleine":"5 minutes de cohérence cardiaque, trois fois dans la journée","douce":"Une fois, 5 minutes"},{"nom":"Méditer dix minutes","jours":30,"pleine":"10 minutes de méditation assise","douce":"2 minutes, les yeux fermés"},{"nom":"Matins sans écran","jours":21,"pleine":"Pas de téléphone la première heure","douce":"Pas de réseaux avant le petit-déjeuner"},{"nom":"Une soirée sans écran","jours":40,"pleine":"Écrans éteints après 20 h","douce":"Écrans éteints après 21 h"},{"nom":"Marcher sans but","jours":21,"pleine":"30 minutes de marche sans écouteurs","douce":"10 minutes"},{"nom":"La météo du jour","jours":21,"pleine":"Nommer précisément mon émotion du jour et ce qui l'a fait naître","douce":"Un mot pour mon humeur"},{"nom":"Écrire ce qui pèse","jours":14,"pleine":"10 minutes d'écriture sur ce qui me pèse, puis fermer le carnet","douce":"Trois lignes"},{"nom":"La colère utile","jours":21,"pleine":"Quand la colère monte, noter ce qu'elle protège ou réclame","douce":"Noter juste « colère » et l'heure"},{"nom":"Trois gratitudes","jours":21,"pleine":"Noter trois choses précises qui m'ont fait du bien","douce":"En noter une"},{"nom":"Les pages du matin","jours":21,"pleine":"Trois pages d'écriture libre au réveil, sans me relire","douce":"Une demi-page"},{"nom":"Le câlin du jour","jours":21,"pleine":"Un vrai câlin de 20 secondes, ou une main sur moi","douce":"Me prendre dans mes bras une minute"}],"Ma confiance":[{"nom":"Une fierté par jour","jours":21,"pleine":"Noter trois fiertés du jour","douce":"En noter une seule"},{"nom":"Dire ce que je pense","jours":14,"pleine":"Exprimer un avis que je garde d'habitude","douce":"L'écrire pour moi"},{"nom":"Me parler comme à une amie","jours":30,"pleine":"Remplacer une pensée dure par une phrase juste et tendre","douce":"Remarquer une pensée dure"},{"nom":"Hors de ma zone de confort","jours":30,"pleine":"Chaque jour, une chose que je n'ose pas d'habitude (40 idées juste après la bibliothèque)","douce":"Une toute petite chose inhabituelle : autre place, autre trajet, autre heure"},{"nom":"Recevoir un compliment","jours":14,"pleine":"Dire merci sans minimiser","douce":"Remarquer quand je minimise"},{"nom":"Tenir ma promesse du jour","jours":40,"pleine":"Me faire une promesse le matin et la tenir","douce":"Une toute petite promesse, tenue"},{"nom":"Arrêter de m'excuser","jours":14,"pleine":"Remplacer un « désolée » inutile par « merci »","douce":"Compter mes « désolée »"},{"nom":"Mon argent sans peur","jours":21,"pleine":"5 minutes à regarder mes comptes, sans me juger","douce":"Ouvrir mon appli bancaire"},{"nom":"Mon rêve en étapes","jours":66,"pleine":"Écrire un rêve et faire une petite étape chaque jour","douce":"Écrire le rêve"}],"Mes liens":[{"nom":"Un message sincère","jours":14,"pleine":"Écrire un vrai message à quelqu'un qui compte","douce":"Envoyer un signe à quelqu'un"},{"nom":"Un moment présent","jours":21,"pleine":"20 minutes avec un proche, sans écran","douce":"5 minutes d'écoute vraie"},{"nom":"Écouter sans conseiller","jours":21,"pleine":"Une conversation où j'écoute sans donner de solution","douce":"Une minute d'écoute pure"},{"nom":"Un repas partagé","jours":30,"pleine":"Un repas sans écran avec quelqu'un","douce":"10 minutes de conversation à table"},{"nom":"Demander de l'aide","jours":14,"pleine":"Demander une aide, même petite","douce":"Repérer ce que je pourrais confier"},{"nom":"Une gratitude dite","jours":40,"pleine":"Remercier quelqu'un pour une chose précise","douce":"L'écrire dans mon carnet"},{"nom":"Le cercle de femmes","jours":30,"pleine":"Un moment avec des amies, une fois par semaine","douce":"Proposer une date"},{"nom":"Une gentillesse anonyme","jours":21,"pleine":"Un geste gentil pour un inconnu","douce":"Un sourire, un merci appuyé"}],"Créer et apprendre":[{"nom":"Créer quinze minutes","jours":30,"pleine":"15 minutes de création, sans objectif de résultat","douce":"Une ligne, un trait, une note"},{"nom":"Une photo par jour","jours":30,"pleine":"Une photo composée avec soin","douce":"Une photo de ce qui me touche"},{"nom":"Dessiner ce que je vois","jours":21,"pleine":"Un croquis de 10 minutes d'après nature","douce":"Un croquis de 2 minutes"},{"nom":"Créer avec mes mains","jours":21,"pleine":"20 minutes à cuisiner, coudre, modeler, tricoter, bricoler","douce":"5 minutes"},{"nom":"Une œuvre en 90 jours","jours":90,"pleine":"20 minutes sur mon projet créatif","douce":"5 minutes sur mon projet"},{"nom":"Écrire un haïku","jours":21,"pleine":"Un court poème par jour sur ce que j'ai vu","douce":"Trois mots qui résument la journée"},{"nom":"Écrire mon histoire","jours":30,"pleine":"Une page de souvenirs par jour","douce":"Un souvenir en trois lignes"},{"nom":"Lire chaque jour","jours":30,"pleine":"20 pages d'un livre, pour le plaisir ou pour apprendre","douce":"2 pages"},{"nom":"Apprendre un geste","jours":40,"pleine":"15 minutes à apprendre une technique nouvelle","douce":"5 minutes de pratique"},{"nom":"Une langue, un peu","jours":66,"pleine":"10 minutes d'une langue qui me fait rêver","douce":"Une phrase"},{"nom":"Le savoir des anciennes","jours":21,"pleine":"Apprendre une recette, un remède doux ou un savoir-faire transmis","douce":"Demander à une aînée"}],"Mon temps, mon espace":[{"nom":"Une heure pour moi","jours":21,"pleine":"Une heure réservée, rien que pour moi","douce":"Quinze minutes pour moi"},{"nom":"Dire non une fois","jours":14,"pleine":"Refuser une demande qui ne me sert pas","douce":"Prendre le temps avant de dire oui"},{"nom":"Une tâche à la fois","jours":21,"pleine":"Chaque tâche sans en mener une autre en parallèle","douce":"Une tâche en pleine attention"},{"nom":"Un matin pour moi","jours":30,"pleine":"Me lever 20 minutes plus tôt, pour moi","douce":"5 minutes calmes avant la journée"},{"nom":"Une chose de moins","jours":21,"pleine":"Enlever ou déléguer une tâche de ma liste","douce":"Repérer une tâche inutile"},{"nom":"Une journée lente","jours":30,"pleine":"Une demi-journée sans programme, une fois par semaine","douce":"Une heure sans programme"},{"nom":"Ranger un coin","jours":21,"pleine":"15 minutes à ranger un coin de la maison","douce":"Un tiroir, une étagère"},{"nom":"Alléger","jours":30,"pleine":"Donner, vendre ou jeter un objet par jour","douce":"Repérer un objet à donner"},{"nom":"Le coin à moi","jours":21,"pleine":"Créer et entretenir un coin rien qu'à moi","douce":"Choisir l'endroit"},{"nom":"Réparer au lieu de racheter","jours":30,"pleine":"Réparer un objet abîmé","douce":"Le mettre de côté avec ce qu'il faut"}],"Se reconnecter au vivant":[{"nom":"Mon arbre","jours":30,"pleine":"Rendre visite au même arbre, le décrire ou le dessiner","douce":"Le regarder par la fenêtre"},{"nom":"Mon mètre carré","jours":40,"pleine":"Observer 10 minutes le même mètre carré de sol","douce":"Une minute d'observation"},{"nom":"Les oiseaux du quartier","jours":30,"pleine":"Reconnaître un chant par semaine et l'écouter chaque jour","douce":"Noter un chant entendu"},{"nom":"Les quatre éléments","jours":28,"pleine":"Une semaine par élément : un moment par jour avec lui","douce":"Une minute avec l'élément"},{"nom":"Les mains dans la terre","jours":21,"pleine":"15 minutes à jardiner, rempoter ou marcher pieds nus","douce":"Toucher une matière vivante"},{"nom":"Le ciel et la lune","jours":30,"pleine":"Noter chaque soir la phase de la lune et le ciel","douce":"Regarder le ciel une minute"},{"nom":"Mon journal de saison","jours":90,"pleine":"Noter chaque jour un signe du vivant","douce":"Un mot sur le temps qu'il fait"},{"nom":"Nommer une plante","jours":30,"pleine":"Apprendre le nom d'une plante croisée chaque jour","douce":"Photographier une plante inconnue"},{"nom":"Un refuge pour la faune","jours":30,"pleine":"Installer et entretenir un abreuvoir, une mangeoire, un coin sauvage","douce":"Laisser une soucoupe d'eau"},{"nom":"Un émerveillement","jours":21,"pleine":"Noter une chose qui m'a émerveillée","douce":"Repérer une belle chose"}]},"daily":[["Le jour où l'on se décide est un jour faste.","proverbe japonais"],["N'oublie jamais l'esprit du commencement.","Zeami"],["Si l'on agit, cela se fait. Si l'on n'agit pas, rien ne se fait.","Uesugi Yôzan"],["La poussière accumulée finit par faire une montagne.","proverbe japonais"],["Tout se tente : on ne sait qu'en essayant.","proverbe japonais"],["Au printemps, c'est l'aube.","Sei Shônagon"],["La continuité est une force.","proverbe japonais"],["La mer de printemps, tout le jour, monte et descend.","Buson"],["Quand tu es pressée, prends le détour.","proverbe japonais"],["Le fleuve coule sans cesse, et ce n'est jamais la même eau.","Kamo no Chômei"],["Tête fraîche, pieds au chaud.","proverbe japonais"],["Mange jusqu'aux huit dixièmes de ta faim.","proverbe japonais"],["Par le sentier de montagne, quelle douceur : une violette.","Bashô"],["Demain soufflera le vent de demain.","proverbe japonais"],["Fleurs de colza : la lune à l'est, le soleil à l'ouest.","Buson"],["Petit escargot, gravis le mont Fuji, doucement, doucement.","Issa"],["Chaque jour est un voyage, et le voyage lui-même est la demeure.","Bashô"],["Se lever tôt rapporte trois sous.","proverbe japonais"],["Les gouttes de pluie finissent par creuser la pierre.","proverbe japonais"],["Dix personnes, dix couleurs.","proverbe japonais"],["L'eau prend la forme du vase qui la reçoit.","proverbe japonais"],["Le grand talent mûrit lentement.","proverbe japonais"],["Sous les fleurs de cerisier, personne n'est un étranger.","Issa"],["Faut-il ne regarder les fleurs qu'en pleine floraison ?","Kenkô"],["Cent récits ne valent pas un seul regard.","proverbe japonais"],["Pluie de printemps : bavardant en chemin, un manteau de paille et une ombrelle.","Buson"],["Sous les arbres, la soupe et le reste : tout est pétales de cerisier.","Bashô"],["Avoir la fleur et le fruit.","proverbe japonais"],["Le bonheur entre dans la maison où l'on rit.","proverbe japonais"],["Nuages sur la lune, vent sur les fleurs.","proverbe japonais"],["Hâte-toi pour ce qui est bon.","proverbe japonais"],["Changer le malheur en bonheur.","proverbe japonais"],["Le liseron a pris le seau du puits : je vais demander de l'eau.","Chiyo-ni"],["Laisser filer avec l'eau.","proverbe japonais"],["C'est l'intention qui compte.","proverbe japonais"],["La cloche du temple : posé dessus, un papillon endormi.","Buson"],["La chance vient à qui sait attendre en dormant.","proverbe japonais"],["Le vent apporte assez de feuilles mortes pour faire le feu.","Ryôkan"],["La mer s'assombrit : le cri des canards, à peine blanc.","Bashô"],["Le silence. Il entre dans la roche, le chant des cigales.","Bashô"],["Seule sous la lampe, un livre ouvert, amie des gens d'autrefois.","Kenkô"],["Après la peine, la douceur ; après la douceur, la peine.","proverbe japonais"],["Le thé : un culte du beau parmi les gestes ordinaires.","Okakura Kakuzô"],["Ne pas tout dire, c'est la fleur.","proverbe japonais"],["Demander : la gêne d'un instant. Ne pas demander : celle d'une vie.","proverbe japonais"],["La grenouille au fond du puits ne connaît pas le grand océan.","proverbe japonais"],["Le chien qui se promène finit par trouver un bâton.","proverbe japonais"],["Grenouille maigre, ne te laisse pas battre : Issa est là !","Issa"],["Les yeux sont le miroir du cœur.","proverbe japonais"],["Dans ce monde, nous marchons sur le toit de l'enfer en regardant les fleurs.","Issa"],["Ne regrette pas ce que tu as fait.","Miyamoto Musashi"],["Une rencontre, une seule fois : ichi-go ichi-e.","proverbe japonais"],["En voyage, un compagnon ; dans la vie, la bienveillance.","proverbe japonais"],["Viens jouer avec moi, petit moineau sans parents.","Issa"],["À l'enfant qu'on aime, fais faire le voyage.","proverbe japonais"],["Là où l'on vit devient la capitale.","proverbe japonais"],["Chasseur de libellules, jusqu'où es-tu allé aujourd'hui ?","Chiyo-ni"],["Je croque un kaki : la cloche sonne au temple Hôryû-ji.","Shiki"],["Ne frappe pas la mouche : elle joint les mains, elle joint les pieds.","Issa"],["Ce qu'on aime, on finit par bien le faire.","proverbe japonais"],["Le bon remède a un goût amer.","proverbe japonais"],["Même le singe tombe de l'arbre.","proverbe japonais"],["Même le grand calligraphe se trompe de pinceau.","proverbe japonais"],["L'échec est la racine de la réussite.","proverbe japonais"],["Après la pluie, la terre durcit.","proverbe japonais"],["Première averse d'hiver : le singe aussi voudrait un manteau de paille.","Bashô"],["Comme le saule dans le vent.","proverbe japonais"],["Accroche-toi, quitte à mordre la pierre.","proverbe japonais"],["Frappe le pont de pierre avant de le traverser.","proverbe japonais"],["Le temps file comme une flèche.","proverbe japonais"],["Les feuilles d'érable tombent en montrant leur dos, puis leur face.","Ryôkan"],["Sur la branche nue, un corbeau s'est posé. Soir d'automne.","Bashô"],["Ce chemin, personne ne le prend. Soir d'automne.","Bashô"],["Ce monde de rosée n'est qu'un monde de rosée. Et pourtant, et pourtant.","Issa"],["À quatre-vingt-dix ans, j'entrerai enfin dans le secret des choses.","d'après Hokusai"],["Une pierre où l'on reste assise trois ans finit par se réchauffer.","proverbe japonais"],["La jeunesse : la peine vaut d'être achetée.","proverbe japonais"],["Le calme est le maître de l'agitation.","Lao-tseu"],["Ce que je laisse : au printemps les fleurs, en été le coucou, en automne les feuilles rouges.","Ryôkan"],["Le grand arbre lui aussi est né d'une graine minuscule.","proverbe japonais"],["Le vieil étang. Une grenouille plonge : le bruit de l'eau.","Bashô"],["Le temps est un remède.","proverbe japonais"],["Le saule ne se brise pas sous la neige.","proverbe japonais"],["La neige fond : le village se remplit d'enfants.","Issa"],["Chaque jour est un bon jour.","Yunmen, maître zen"],["Quand le doigt montre la lune, regarde la lune.","enseignement bouddhique"],["Assise tranquille, sans rien faire : le printemps vient, l'herbe pousse.","poème zen"],["Le printemps n'a ni haut ni bas ; les branches fleuries poussent, longues ou courtes.","poème zen"],["Que de choses me reviennent en mémoire : les fleurs de cerisier.","Bashô"],["Ce que tu as semé continuera de pousser.",""]],"journey":[["L'appel","Avant tout voyage, il y a un murmure. Cette semaine, tends l'oreille à ce qui t'appelle, même tout bas.","Qu'est-ce qui m'a appelée cette semaine ?"],["Le souffle","Tout commence par le souffle. Laisse-le ralentir, descendre, et te ramener ici, à chaque inspiration.","Quand mon souffle m'a-t-il ramenée à moi ?"],["Le seuil","Chaque passage demande de déposer quelque chose. Franchis le seuil un peu plus légère.","Qu'ai-je déposé au seuil ?"],["L'eau","L'eau ne force jamais, et pourtant elle trouve toujours son chemin. Cette semaine, essaie la souplesse.","Où ai-je su me montrer souple ?"],["Le vide","Un bol sert parce qu'il est vide. Fais un peu de place : dans tes journées, dans ta tête, dans ton cœur.","Quelle place ai-je libérée ?"],["La montagne","La montagne ne bouge pas et laisse passer les nuages. Trouve en toi ce qui reste stable.","Qu'est-ce qui est resté stable en moi ?"],["La voix","Il y a une voix sous le bruit, la tienne. Écoute-la, puis ose la laisser sortir.","Qu'ai-je osé dire ou écrire ?"],["Les liens","Nul ne marche vraiment seul. Regarde les fils qui te relient aux autres et au vivant.","Quels liens m'ont nourrie cette semaine ?"],["Le feu","Il y a un feu qui ne brûle pas : l'élan, la joie, l'envie. Souffle doucement dessus.","Où ai-je senti brûler mon élan ?"],["L'ombre","Chaque lumière fait une ombre. Ce que tu évites a quelque chose à t'apprendre ; regarde-le sans peur.","Quelle part d'ombre ai-je accueillie ?"],["Le sommet","D'en haut, tout paraît plus simple. Prends le temps de regarder le chemin déjà parcouru.","Qu'est-ce que je vois mieux, d'ici ?"],["Le retour","Le voyageur revient, mais il n'est plus le même. Ramène ce que tu as trouvé dans ta vie de tous les jours.","Qu'est-ce que je ramène avec moi ?"],["L'éveil","Six jours encore. Rien à atteindre, rien à prouver : fleurir là où tu es.",""]],"emblems":[["protee","Protée royale","Afrique du Sud","Elle renaît après les feux de brousse. Le courage de commencer, et de se transformer."],["lotusbleu","Lotus bleu","Égypte","Il s'ouvre au matin et se referme le soir. La sérénité, le souffle retrouvé."],["heliotrope","Héliotrope","Pérou","Son nom veut dire « qui se tourne vers le soleil ». L'attention à soi et à son rythme."],["sakura","Fleur de cerisier","Japon","Son kaika annonce le printemps. L'élan d'une première ouverture."],["magnolia","Magnolia étoilé","Japon","Le magnolia fleurissait déjà au temps des dinosaures. La douceur qui dure."],["lune","Fleur de lune","Amérique tropicale","Elle ne s'ouvre qu'à la tombée de la nuit. Le repos, le sommeil, les rêves."],["iris","Iris noir","Chine","Iris était la messagère des dieux. La parole, l'écriture, ce qu'on ose exprimer."],["passiflore","Passiflore","Brésil","Sa couronne de filaments semble tissée à la main. Les liens, les fils qu'on relie."],["strelitzia","Oiseau de paradis","Afrique du Sud","Elle semble prête à s'envoler. L'énergie, le mouvement, la joie du corps."],["edelweiss","Edelweiss","Alpes","Elle tient là où peu de fleurs poussent. La fidélité, la constance."],["pivoine","Pivoine arbustive","Chine","En Chine, on l'appelle la reine des fleurs. La plénitude d'aller au bout."],["lotus","Lotus sacré","Asie","Ses graines peuvent germer après des siècles. Ce que tu plantes continue de pousser."]],"ordre":["protee","lotusbleu","heliotrope","sakura","magnolia","lune","iris","passiflore","strelitzia","edelweiss","pivoine","lotus"],"story":["Kaika, 開花, c'est « l'ouverture de la fleur » : l'instant où le bouton, après un long hiver, se décide enfin à s'ouvrir. Personne ne le force. Il s'ouvre quand il est prêt.","Ce carnet est un voyage en treize étapes, et il se fait sans bouger. De l'appel au retour, tu traverses le souffle, le seuil, l'eau, le vide, la montagne, comme on marchait autrefois vers un ermitage, pour se retrouver.","En chemin, de vieux sages t'accompagnent : Lao-tseu, Tchouang-tseu, les poètes du haïku. Leurs mots ont traversé les siècles parce qu'ils parlent de ce qui ne change pas.","Chaque jour, un petit défi, en version pleine ou en version douce, et une question rien que pour toi. Les jours de repos comptent aussi.","Dans 90 jours, tu ne seras pas une autre personne. Tu seras toi, avec des racines plus profondes et quelques fleurs de plus."]};
+
+/* ─── mémoire : sur l'appareil, jamais ailleurs ─────────────── */
+const CLE = "kaika.v1";
+const vide = () => ({debut:null, defis:[], jours:{}, notes:{}, bilans:{}});
+let E = vide();
+try { const b = localStorage.getItem(CLE); if (b) E = Object.assign(vide(), JSON.parse(b)); } catch(e){}
+function garde(){ try { localStorage.setItem(CLE, JSON.stringify(E)); } catch(e){} }
+
+/* ─── le temps ──────────────────────────────────────────────── */
+const jourCle = d => { const x = d||new Date(); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+function numJour(){
+  if (!E.debut) return 0;
+  const a = new Date(E.debut+"T00:00:00"), b = new Date(jourCle()+"T00:00:00");
+  return Math.min(90, Math.floor((b-a)/86400000) + 1);
+}
+const semaine = () => Math.max(1, Math.min(13, Math.ceil(numJour()/7)));
+
+/* ─── les états d'une feuille ───────────────────────────────── */
+/* 0 rien · 1 pleine · 2 douce · 3 repos */
+const ETATS = ["", "pleine", "douce", "repos"];
+
+function feuilleSVG(etat){
+  const plein = etat===1, demi = etat===2, repos = etat===3;
+  const fill = plein ? "var(--sakura)" : demi ? "var(--sakura-pale)" : "transparent";
+  return `<svg viewBox="0 0 44 44">
+    <defs><clipPath id="demi${Math.random().toString(36).slice(2,7)}"><rect x="0" y="22" width="44" height="22"/></clipPath></defs>
+    <g transform="translate(22,22)">
+      ${[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a})" cx="0" cy="-10.5" rx="5.6" ry="9.4"
+         class="fe-forme" fill="${fill}" stroke="${repos?'var(--encre-doux)':'var(--sakura)'}"
+         stroke-width="${repos?'1':'1.2'}" ${repos?'stroke-dasharray="2.4 2.4"':''}/>`).join("")}
+      <circle r="2.5" fill="${plein||demi?'var(--or)':'transparent'}" stroke="var(--sakura)" stroke-width=".9"/>
+    </g></svg>`;
+}
+
+/* ─── la branche de cerisier ────────────────────────────────── */
+const RAMEAUX = [
+  ["M-14 230 C 86 213, 150 189, 214 159 S 356 107, 420 91 S 532 69, 580 56", 5.4, .85],
+  ["M214 159 C 252 149, 276 124, 292 92", 2.6, .72],
+  ["M420 91 C 440 77, 455 54, 461 26", 2.2, .72],
+  ["M104 219 C 136 205, 154 180, 161 152", 2.0, .62],
+  ["M318 123 C 344 116, 366 98, 378 74", 1.8, .58]
+];
+function dessineBranche(){
+  const svg = document.getElementById("branche");
+  const n = numJour(), ouvertes = Math.min(n, 90);
+  const rnd = s => { const x = Math.sin(s*9311.7)*10000; return x - Math.floor(x); };
+
+  /* on pose les fleurs le long des rameaux eux-mêmes */
+  const ns = "http://www.w3.org/2000/svg";
+  const mesure = document.createElementNS(ns,"svg");
+  mesure.setAttribute("viewBox","0 0 560 235");
+  mesure.style.cssText = "position:absolute;width:560px;height:235px;opacity:0;pointer-events:none;left:-9999px";
+  const chemins = RAMEAUX.map(([d])=>{ const p = document.createElementNS(ns,"path");
+    p.setAttribute("d",d); mesure.appendChild(p); return p; });
+  document.body.appendChild(mesure);
+  const longueurs = chemins.map(p=>p.getTotalLength());
+  const total = longueurs.reduce((a,b)=>a+b,0);
+
+  let f = "";
+  for (let i=0;i<90;i++){
+    /* réparti sur l'ensemble des rameaux, un peu au hasard mais toujours pareil */
+    let reste = ((i*0.6180339887) % 1) * total, k = 0;
+    while (k < longueurs.length-1 && reste > longueurs[k]) { reste -= longueurs[k]; k++; }
+    const pt = chemins[k].getPointAtLength(Math.min(reste, longueurs[k]));
+    const cote = rnd(i+31) < .5 ? -1 : 1;
+    const ecart = 3 + rnd(i+77)*11;
+    const cx = pt.x + (rnd(i+13)-.5)*9;
+    const cy = Math.max(13, pt.y + cote*ecart - 2);
+    const r  = 3.1 + rnd(i+90)*2.2;
+    const vu = i < ouvertes;
+    const d  = Math.min(i, 14)*.045;
+
+    if (vu) f += `<g style="transform-origin:${cx}px ${cy}px;animation:eclore .8s cubic-bezier(.22,1.2,.36,1) ${d}s both">
+      ${[0,72,144,216,288].map(a=>`<ellipse transform="translate(${cx},${cy}) rotate(${a+rnd(i+7)*50})"
+        cx="0" cy="${-r*1.08}" rx="${r*.6}" ry="${r}"
+        fill="var(--sakura-pale)" stroke="var(--sakura)" stroke-width=".6"/>`).join("")}
+      <circle cx="${cx}" cy="${cy}" r="${r*.3}" fill="var(--or)" opacity=".85"/></g>`;
+    else f += `<circle cx="${cx}" cy="${cy}" r="1.5" fill="var(--sakura)" opacity=".16"/>`;
+  }
+  mesure.remove();
+
+  svg.innerHTML = RAMEAUX.map(([d,w,o])=>
+    `<path d="${d}" fill="none" stroke="var(--encre)" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`
+  ).join("") + f;
+}
+
+/* ─── pétales qui tombent ───────────────────────────────────── */
+(function petales(){
+  const c = document.getElementById("petales"), x = c.getContext("2d");
+  const doux = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let W,H,P=[];
+  const dim=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;
+    c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";};
+  dim(); addEventListener("resize",dim);
+  const neuf=()=>({x:Math.random()*W,y:-30*devicePixelRatio,r:(3.4+Math.random()*3.6)*devicePixelRatio,
+    vy:(.26+Math.random()*.5)*devicePixelRatio,vx:(Math.random()-.5)*.34*devicePixelRatio,
+    a:Math.random()*6.28,va:(Math.random()-.5)*.028,o:.28+Math.random()*.4});
+  if(!doux) for(let i=0;i<16;i++){const p=neuf();p.y=Math.random()*H;P.push(p);}
+  (function pas(){
+    x.clearRect(0,0,W,H);
+    for(const p of P){
+      p.y+=p.vy; p.x+=p.vx+Math.sin(p.y/(70*devicePixelRatio))*.26*devicePixelRatio; p.a+=p.va;
+      if(p.y>H+40*devicePixelRatio) Object.assign(p,neuf());
+      x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.globalAlpha=p.o;
+      x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--sakura")||"#D98C84";
+      x.beginPath(); x.ellipse(0,0,p.r*.6,p.r,0,0,6.3); x.fill(); x.restore();
+    }
+    requestAnimationFrame(pas);
+  })();
+})();
+
+/* ─── fleur rare, dessinée ──────────────────────────────────── */
+/* chaque fleur a sa forme : nombre de pétales, finesse, couronne, double rang */
+const FORMES = [
+  {n:5,  rx:.42, ry:.72},            /* protée royale   */
+  {n:8,  rx:.24, ry:.80},            /* lotus bleu      */
+  {n:5,  rx:.36, ry:.54, coeur:1},   /* héliotrope      */
+  {n:5,  rx:.46, ry:.58, creux:1},   /* cerisier        */
+  {n:6,  rx:.26, ry:.84},            /* magnolia étoilé */
+  {n:5,  rx:.54, ry:.64},            /* fleur de lune   */
+  {n:6,  rx:.22, ry:.86, fils:1},    /* iris noir       */
+  {n:10, rx:.17, ry:.78, fils:1},    /* passiflore      */
+  {n:4,  rx:.23, ry:.94},            /* oiseau de paradis */
+  {n:7,  rx:.31, ry:.50, coeur:1},   /* edelweiss       */
+  {n:9,  rx:.38, ry:.68, double:1},  /* pivoine         */
+  {n:8,  rx:.33, ry:.76, double:1}   /* lotus sacré     */
+];
+function fleurSVG(i, ouverte){
+  const F = FORMES[i % FORMES.length], R = 34;
+  const plein = ouverte ? "var(--sakura)" : "none";
+  const pale  = ouverte ? "var(--sakura-pale)" : "none";
+  const petale = (a, ech, teinte) => `<ellipse transform="rotate(${a}) scale(${ech})"
+    cx="0" cy="${-R*F.ry*.58}" rx="${R*F.rx}" ry="${R*F.ry*.62}"
+    fill="${teinte}" stroke="var(--sakura)" stroke-width="${1.1/ech}" opacity=".97"/>`;
+  let d = "";
+  if (F.double) for (let k=0;k<F.n;k++) d += petale(k*360/F.n + 180/F.n, .66, pale);
+  if (F.fils)  for (let k=0;k<F.n*2;k++)
+    d += `<line transform="rotate(${k*180/F.n + 7})" x1="0" y1="-6" x2="0" y2="${-R*.96}"
+      stroke="var(--sakura)" stroke-width=".7" opacity="${ouverte?.7:.3}"/>`;
+  for (let k=0;k<F.n;k++) d += petale(k*360/F.n, 1, k%2 && !F.double ? pale : plein);
+  if (F.creux) for (let k=0;k<F.n;k++)
+    d += `<path transform="rotate(${k*360/F.n})" d="M0 ${-R*.93} l3.2 -4.6 M0 ${-R*.93} l-3.2 -4.6"
+      fill="none" stroke="var(--papier-2)" stroke-width="2.4" opacity="${ouverte?1:0}"/>`;
+  const rc = F.coeur ? 5 : 7.5;
+  return `<svg viewBox="-42 -42 84 84">${d}
+    <circle r="${rc}" fill="${ouverte?'var(--or)':'none'}" stroke="var(--sakura)" stroke-width="1.1"/></svg>`;
+}
+
+/* ─── navigation ────────────────────────────────────────────── */
+const ICONES = {
+  jardin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21V11"/><path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M12 14c0-2.4-1.7-4-4-4 0 2.4 1.7 4 4 4Z"/></svg>',
+  jour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2v5l3 1.8"/></svg>',
+  bilan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 20V9M12 20V4M19 20v-7"/></svg>',
+  fleurs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4C12 6.6 13.4 5 15.2 5S18 6.6 18 8.4 16.4 11 14 11"/><path d="M12 14.6c0 2.8-1.4 4.4-3.2 4.4S6 17.4 6 15.6 7.6 13 10 13"/><path d="M14.6 12c2.8 0 4.4 1.4 4.4 3.2S17.4 18 15.6 18"/><path d="M9.4 12C6.6 12 5 10.6 5 8.8S6.6 6 8.4 6"/></svg>'
+};
+const VUES = [["jardin","Le jardin"],["jour","Aujourd'hui"],["bilan","Le bilan"],["fleurs","Les fleurs"]];
+let ici = "jardin";
+
+function barre(){
+  document.getElementById("barre").innerHTML = VUES.map(([k,t])=>
+    `<button class="onglet" data-v="${k}" ${ici===k?'aria-current="page"':''}>${ICONES[k]}${t}</button>`).join("");
+}
+document.getElementById("barre").addEventListener("click", e=>{
+  const b = e.target.closest("[data-v]"); if(!b) return;
+  ici = b.dataset.v; rends(); scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ─── les vues ──────────────────────────────────────────────── */
+function vueJardin(){
+  const n = numJour();
+  const faits = Object.values(E.jours).filter(j=>j.some(v=>v>0)).length;
+  const fl = Object.keys(E.bilans).length;
+  return `
+  <section class="carte monte">
+    <span class="label">Là où tu en es</span>
+    <p style="margin:0;font-size:18px">Tu es au <strong>jour ${n}</strong> de tes quatre-vingt-dix.
+    ${faits ? `Tu as coloré <strong>${faits}</strong> ${faits>1?"journées":"journée"}.` : "Ta première feuille t'attend."}
+    ${fl ? ` <strong>${fl}</strong> ${fl>1?"fleurs ont éclos":"fleur a éclos"} dans ton jardin.` : ""}</p>
+  </section>
+  <section class="carte monte">
+    <span class="label">Tes trois branches</span>
+    ${E.defis.map(d=>`<div style="padding:9px 0;border-bottom:1px solid var(--rose)">
+      <div class="br-nom">${d.nom}</div>
+      <div class="br-act">${d.mode==="douce"?d.douce:d.pleine} · ${d.jours} jours</div></div>`).join("")}
+    <button class="lien" data-go="choix">Changer mes branches</button>
+  </section>
+  <section class="carte creux monte">
+    <span class="label">Le mot du jour</span>
+    <p class="cit">« ${D.daily[(n-1+90)%90][0] }»<span class="cit-src">${D.daily[(n-1+90)%90][1]}</span></p>
+  </section>`;
+}
+
+function vueJour(){
+  const n = numJour(), cle = jourCle();
+  const etats = E.jours[cle] || [0,0,0];
+  const et = D.journey[Math.min(12, semaine()-1)];
+  return `
+  <section class="carte monte">
+    <span class="label">Jour ${n} · semaine ${semaine()}</span>
+    <p class="cit" style="font-size:17.5px">« ${D.daily[(n-1+90)%90][0]} »<span class="cit-src">${D.daily[(n-1+90)%90][1]}</span></p>
+  </section>
+
+  <section class="carte monte">
+    <span class="label">Colore tes trois feuilles</span>
+    <p style="margin:0 0 4px;font-size:14px;color:var(--encre-doux);line-height:1.5">
+      Touche une feuille : pleine, puis douce, puis repos. Les trois comptent. Aucune série ne se casse.</p>
+    <div class="branches">
+      ${E.defis.map((d,i)=>`
+      <div class="br">
+        <div class="br-txt">
+          <div class="br-nom">${d.nom}</div>
+          <div class="br-act">${etats[i]===2?d.douce:etats[i]===3?"Un jour de repos, qui compte autant":d.pleine}</div>
+        </div>
+        <button class="feuille" data-f="${i}" aria-label="${d.nom}">
+          ${feuilleSVG(etats[i])}<span class="fe-etat">${ETATS[etats[i]]}</span>
+        </button>
+      </div>`).join("")}
+    </div>
+  </section>
+
+  <section class="carte monte">
+    <span class="label">${et[0]} · la question de la semaine</span>
+    <p style="margin:0 0 6px;font-style:italic;color:var(--encre-doux);font-size:15px">${et[1]}</p>
+    <p style="margin:0 0 4px;font-size:17px">${et[2] || "Fleurir là où tu es."}</p>
+    <textarea id="note" placeholder="Écris ici, ou laisse vide.">${(E.notes[cle]||"").replace(/</g,"&lt;")}</textarea>
+  </section>`;
+}
+
+function vueBilan(){
+  const s = semaine(), et = D.journey[Math.min(12,s-1)];
+  const faitCetteSemaine = (()=>{ let c=0;
+    for (let j=(s-1)*7+1; j<=s*7; j++){ const d=new Date(E.debut+"T00:00:00"); d.setDate(d.getDate()+j-1);
+      const v=E.jours[jourCle(d)]; if (v && v.some(x=>x>0)) c++; } return c; })();
+  const deja = E.bilans[s];
+  const idx = (s-1) % D.emblems.length, em = D.emblems[idx];
+
+  if (deja) return `
+    <section class="carte monte">
+      <span class="label">Semaine ${s} · ${et[0]}</span>
+      <div class="reveal"><div class="eclot">${fleurSVG(idx,true)}</div>
+        <h2 style="font-size:24px;margin-top:10px">${em[1]}</h2>
+        <div class="label" style="margin-top:4px">${em[2]}</div>
+        <p style="font-size:16px;margin:12px 0 0">${em[3]}</p></div>
+    </section>
+    <section class="carte creux monte"><span class="label">Ce que tu as écrit</span>
+      <p style="margin:0;font-style:italic">${(deja.mot||"—").replace(/</g,"&lt;")}</p></section>`;
+
+  return `
+  <section class="carte monte">
+    <span class="label">Semaine ${s}</span>
+    <h2 style="font-size:26px">${et[0]}</h2>
+    <p style="margin:8px 0 0;font-style:italic;color:var(--encre-doux)">${et[1]}</p>
+  </section>
+  <section class="carte monte">
+    <span class="label">Cette semaine</span>
+    <p style="margin:0;font-size:17px">Tu as coloré <strong>${faitCetteSemaine}</strong> ${faitCetteSemaine>1?"journées":"journée"}.
+    C'est ce que la semaine t'a permis, et c'est bien.</p>
+    <p style="margin:14px 0 4px;font-size:17px">${et[2] || "Qu'est-ce qui a éclos, cette semaine ?"}</p>
+    <textarea id="motBilan" placeholder="Un mot, une phrase, ou rien."></textarea>
+    <button class="gros" data-go="eclore">Faire éclore la fleur</button>
+  </section>`;
+}
+
+function vueFleurs(){
+  const n = Object.keys(E.bilans).length;
+  return `
+  <section class="carte creux monte">
+    <span class="label">Ton jardin</span>
+    <p style="margin:0;font-size:17px">${n ? `${n} ${n>1?"fleurs ont éclos":"fleur a éclos"} sur douze.`
+      : "Aucune fleur encore. La première éclôt au bilan de ta première semaine."}</p>
+  </section>
+  <div class="fleurs">
+    ${D.emblems.map((em,i)=>{ const ouverte = !!E.bilans[i+1];
+      return `<button class="fl ${ouverte?"":"dort"}" ${ouverte?`data-fl="${i}"`:""}>${fleurSVG(i,ouverte)}
+        <div class="fl-nom">${ouverte?em[1]:"&nbsp;"}</div>
+        <div class="fl-lieu">${ouverte?em[2]:"semaine "+(i+1)}</div></button>`;}).join("")}
+  </div>
+  <div id="sens"></div>`;
+}
+
+/* ─── choisir ses trois branches ────────────────────────────── */
+let brouillon = [];
+function vueChoix(){
+  const cats = Object.keys(D.defis);
+  return `
+  <section class="carte creux monte">
+    <span class="label">Planter</span>
+    <h2 style="font-size:25px">Choisis trois défis</h2>
+    <p style="margin:10px 0 0;font-size:16px;color:var(--encre-doux)">
+      Un par branche, dans trois domaines différents. Chacun a une version pleine et une version douce :
+      tu choisis chaque jour, selon ce que tu as.</p>
+    <p style="margin:12px 0 0;font-family:var(--f-label);font-size:12px;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--sakura)">${brouillon.length} sur 3 choisis</p>
+  </section>
+  ${cats.map(c=>`<div class="cat">
+    <h3>${c}</h3>
+    ${D.defis[c].map((d,di)=>{
+      const pris = brouillon.some(b=>b.nom===d.nom);
+      return `<button class="opt" data-c="${cats.indexOf(c)}" data-i="${di}" aria-pressed="${pris}">
+        <span class="puce"></span>
+        <span style="flex:1;min-width:0">
+          <span class="opt-nom">${d.nom}<span class="duree">${d.jours} j</span></span>
+          <span class="opt-d">${d.pleine}</span>
+        </span></button>`;}).join("")}
+  </div>`).join("")}
+  <button class="gros" id="planter" ${brouillon.length===3?"":"disabled"}>Planter mes trois graines</button>`;
+}
+
+/* ─── rendu ─────────────────────────────────────────────────── */
+function rends(){
+  const el = document.getElementById("vue");
+  const pasCommence = !E.debut || E.defis.length!==3;
+  if (pasCommence) ici = "choix";
+  document.getElementById("jourTxt").textContent = pasCommence ? "quatre-vingt-dix jours pour éclore"
+    : `jour ${numJour()} sur 90 · semaine ${semaine()}`;
+  el.innerHTML = ici==="choix" ? vueChoix() : ici==="jardin" ? vueJardin()
+    : ici==="jour" ? vueJour() : ici==="bilan" ? vueBilan() : vueFleurs();
+  document.querySelector(".barre").style.display = pasCommence ? "none" : "";
+  document.querySelector(".scene").style.display = pasCommence ? "none" : "";
+  if (!pasCommence) dessineBranche();
+  barre();
+}
+
+/* ─── gestes ────────────────────────────────────────────────── */
+document.getElementById("vue").addEventListener("click", e=>{
+  const f = e.target.closest("[data-f]");
+  if (f){
+    const i = +f.dataset.f, cle = jourCle();
+    const j = E.jours[cle] || [0,0,0];
+    j[i] = (j[i]+1) % 4; E.jours[cle] = j; garde();
+    f.innerHTML = feuilleSVG(j[i]) + `<span class="fe-etat">${ETATS[j[i]]}</span>`;
+    const txt = f.closest(".br").querySelector(".br-act");
+    const d = E.defis[i];
+    txt.textContent = j[i]===2 ? d.douce : j[i]===3 ? "Un jour de repos, qui compte autant" : d.pleine;
+    dessineBranche();
+    return;
+  }
+  const fl = e.target.closest("[data-fl]");
+  if (fl){
+    const em = D.emblems[+fl.dataset.fl];
+    document.getElementById("sens").innerHTML =
+      `<section class="carte monte"><span class="label">${em[1]} · ${em[2]}</span>
+       <p style="margin:0;font-size:17px">${em[3]}</p></section>`;
+    document.getElementById("sens").scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  const p = e.target.closest("[data-c]");
+  if (p){
+    const cats = Object.keys(D.defis), c = cats[+p.dataset.c];
+    const d = {cat:c, ...D.defis[c][+p.dataset.i]};
+    const k = brouillon.findIndex(b=>b.nom===d.nom);
+    if (k>=0) brouillon.splice(k,1);
+    else { if (brouillon.some(b=>b.cat===d.cat)) { brouillon = brouillon.filter(b=>b.cat!==d.cat); }
+           if (brouillon.length>=3) brouillon.shift(); brouillon.push({...d, mode:"pleine"}); }
+    rends(); return;
+  }
+  if (e.target.closest("#planter")){
+    E.defis = brouillon.slice(); if (!E.debut) E.debut = jourCle(); garde();
+    ici = "jour"; rends(); scrollTo({top:0,behavior:"smooth"}); return;
+  }
+  const g = e.target.closest("[data-go]");
+  if (g){
+    if (g.dataset.go==="choix"){ brouillon = E.defis.slice(); ici="choix"; rends(); scrollTo({top:0}); }
+    if (g.dataset.go==="eclore"){
+      const s = semaine(), mot = (document.getElementById("motBilan")||{}).value || "";
+      E.bilans[s] = {mot, quand: jourCle()}; garde(); rends(); scrollTo({top:0,behavior:"smooth"});
+    }
+    return;
+  }
+});
+document.getElementById("vue").addEventListener("input", e=>{
+  if (e.target.id==="note"){ E.notes[jourCle()] = e.target.value; garde(); }
+});
+
+rends();
+</script>
+
+<!-- Cloudflare Web Analytics : mesure d'audience sans cookie, sans suivi individuel -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+ data-cf-beacon='{"token": "b2eade3a26e349dda7f13492d6aa15f8"}'></script>
+</body>
+</html>
