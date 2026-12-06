@@ -239,6 +239,7 @@ footer{border-top:1px solid var(--voile); padding-block:54px 64px}
 .pied{display:flex; flex-wrap:wrap; gap:26px; justify-content:space-between; align-items:flex-end}
 .pied .sig{font-family:var(--f-titre); font-size:22px; color:var(--creme)}
 .pied .mentions{font-size:14px; color:#7C6F84; max-width:46ch}
+.pied .liens-pied{display:flex; flex-wrap:wrap; gap:14px 22px; margin:0 0 14px}
 .pied a.insta{
   font-family:var(--f-label); font-size:11px; font-weight:700; letter-spacing:.16em;
   text-transform:uppercase; color:var(--or); text-decoration:none;
@@ -440,8 +441,13 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
   <p class="lede">Ce qu’on publie, ce sont les carnets eux-mêmes. Pas de fond pastel avec une phrase dessus.</p>
   <div class="fil" id="fil-grille"></div>
   <div class="fil-pied">
-    <a class="btn" href="https://www.instagram.com/amyawen.carnets/">Suivre sur Instagram</a>
-    <span style="color:var(--creme-doux);font-size:15px">@amyawen.carnets</span>
+    <a class="btn plein" href="https://www.amazon.fr/dp/B0HTQXN67L">Gróa sur Amazon</a>
+    <a class="btn plein" href="https://www.amazon.fr/dp/B0HTXYSL51">Douze Lunes sur Amazon</a>
+  </div>
+  <div class="fil-pied">
+    <a class="btn" href="https://www.instagram.com/amyawen.carnets/">Instagram</a>
+    <a class="btn" href="https://www.youtube.com/@AmyAwen">YouTube · Amy Awen</a>
+    <a class="btn" href="https://www.youtube.com/@LesPremiersChamanes">YouTube · Les Premiers Chamanes</a>
   </div>
 </section>
 
@@ -477,7 +483,15 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
       <p class="mentions">Carnets guidés de quatre-vingt-dix jours. Cinq minutes par jour, à ton rythme — ici, aucune série ne se casse.</p>
     </div>
     <div>
-      <a class="insta" href="https://www.instagram.com/amyawen.carnets/">Instagram · @amyawen.carnets</a>
+      <p class="liens-pied">
+        <a class="insta" href="https://www.amazon.fr/dp/B0HTQXN67L">Gróa sur Amazon</a>
+        <a class="insta" href="https://www.amazon.fr/dp/B0HTXYSL51">Douze Lunes sur Amazon</a>
+      </p>
+      <p class="liens-pied">
+        <a class="insta" href="https://www.instagram.com/amyawen.carnets/">Instagram · @amyawen.carnets</a>
+        <a class="insta" href="https://www.youtube.com/@AmyAwen">YouTube · @AmyAwen</a>
+        <a class="insta" href="https://www.youtube.com/@LesPremiersChamanes">YouTube · @LesPremiersChamanes</a>
+      </p>
     </div>
   </div>
 </footer>
@@ -493,8 +507,8 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
 
 const CARNETS = [
   {nom:"Kaika",       univers:"Japon",                      promesse:"90 jours pour éclore",             teinte:"#C2665A", lien:null, sigil:"sakura"},
-  {nom:"Gróa",        univers:"Nord · runes · völva",       promesse:"90 jours pour grandir",            teinte:"#6E8CA8", lien:null, sigil:"rune"},
-  {nom:"Douze Lunes", univers:"Lunes · peuples du Nord",    promesse:"90 jours au rythme des lunes",     teinte:"#C9A24A", lien:null, sigil:"lunes"},
+  {nom:"Gróa",        univers:"Nord · runes · völva",       promesse:"90 jours pour grandir",            teinte:"#6E8CA8", lien:"https://www.amazon.fr/dp/B0HTQXN67L", sigil:"rune"},
+  {nom:"Douze Lunes", univers:"Lunes · peuples du Nord",    promesse:"90 jours au rythme des lunes",     teinte:"#C9A24A", lien:"https://www.amazon.fr/dp/B0HTXYSL51", sigil:"lunes"},
   {nom:"Tupu",        univers:"Polynésie · navigateurs",    promesse:"90 jours pour grandir",            teinte:"#4FA3A0", lien:null, sigil:"etoile"},
   {nom:"Ankura",      univers:"Inde",                       promesse:"90 jours pour éclore",             teinte:"#C98A3A", lien:null, sigil:"lotus"},
   {nom:"Chipua",      univers:"Afrique",                    promesse:"90 jours pour bourgeonner",        teinte:"#B5723F", lien:null, sigil:"baobab"},
