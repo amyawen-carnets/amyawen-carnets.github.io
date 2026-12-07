@@ -399,6 +399,51 @@ footer{border-top:1px solid var(--voile); padding-block:54px 64px}
 .film .lecture::after{content:""; position:absolute; left:26px; top:20px; border-left:18px solid var(--or); border-top:12px solid transparent; border-bottom:12px solid transparent}
 .film .cadre:hover .lecture{background:rgba(19,14,29,.82); transform:scale(1.06)}
 
+/* la liseuse */
+.btn-feuilleter{
+  font-family:var(--f-label); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  min-height:46px; padding:12px 16px; background:transparent; color:var(--creme); border:1px solid var(--voile); cursor:pointer;
+}
+.btn-feuilleter:hover{border-color:var(--or); color:var(--or)}
+.fil .feuilleter-img{display:block; position:relative; padding:0; margin:0; border:0; background:none; width:100%; cursor:zoom-in}
+.fil .loupe{
+  position:absolute; right:10px; bottom:10px; font-family:var(--f-label); font-size:10.5px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--creme); background:rgba(19,14,29,.78);
+  border:1px solid rgba(201,162,74,.7); padding:7px 10px; opacity:.92;
+}
+#liseuse{padding:0; border:0; margin:0; width:100vw; height:100vh; max-width:100vw; max-height:100vh; background:transparent; color:var(--creme); display:none}
+#liseuse[open]{display:flex; flex-direction:column}
+#liseuse::backdrop{background:rgba(10,7,16,.95)}
+#liseuse .l-tete,#liseuse .l-pied{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));
+}
+#liseuse .l-titre{margin:0; font-family:var(--f-label); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--creme-doux)}
+#liseuse .l-titre strong{font-family:var(--f-titre); font-weight:400; font-size:20px; letter-spacing:.02em; text-transform:none; color:var(--creme); margin-right:8px}
+#liseuse .l-outils{display:flex; gap:10px}
+#liseuse .l-zoom,#liseuse .l-fermer,#liseuse .l-nav{
+  min-width:46px; height:46px; border:1px solid var(--voile); background:rgba(29,22,48,.85); color:var(--creme); cursor:pointer;
+  font-family:var(--f-label); font-size:12px; font-weight:700; letter-spacing:.1em;
+}
+#liseuse .l-fermer{border-radius:50%; font-size:24px}
+#liseuse .l-zoom{padding:0 14px; text-transform:uppercase}
+#liseuse button:hover{border-color:var(--or); color:var(--or)}
+#liseuse .l-scene{flex:1; min-height:0; display:flex; align-items:center; gap:10px; padding:0 10px}
+#liseuse .l-nav{border-radius:50%; font-size:28px; flex:none}
+#liseuse .l-page{flex:1; min-width:0; height:100%; overflow:auto; display:grid; place-items:center; overscroll-behavior:contain; touch-action:pan-x pan-y pinch-zoom}
+#liseuse .l-page img{max-height:calc(100vh - 150px); max-height:calc(100dvh - 150px); max-width:100%; width:auto; height:auto; display:block; cursor:zoom-in; box-shadow:0 20px 60px rgba(0,0,0,.55); background:#fff}
+#liseuse.zoom .l-page{display:block}
+#liseuse.zoom .l-page img{max-height:none; max-width:none; width:min(1800px, 220%); cursor:zoom-out; margin:0 auto}
+#liseuse .l-compte{font-family:var(--f-label); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--creme-doux)}
+#liseuse .l-amazon{min-height:44px; padding:10px 16px}
+@media(max-width:600px){
+  #liseuse .l-nav{position:absolute; top:50%; z-index:2; min-width:42px; height:42px}
+  #liseuse .l-prec{left:6px} #liseuse .l-suiv{right:6px}
+  #liseuse .l-scene{position:relative; padding:0}
+  #liseuse .l-titre strong{display:block; font-size:18px}
+  #liseuse.zoom .l-page img{width:240%}
+}
+
 /* la visionneuse */
 #visionneuse{
   padding:0; border:0; background:transparent; max-width:100vw; max-height:100vh; width:100vw; height:100vh; margin:0;
@@ -624,6 +669,7 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
         <div><dt>Pour toi si</dt><dd>tu cherches des mots pour ce que tu ressens sans savoir le dire.</dd></div>
       </dl>
       <div class="achat">
+        <button type="button" class="btn-feuilleter" data-livre="Kaika" data-page="1">Feuilleter quelques pages</button>
         <p class="prix">14,90&nbsp;€ · 150 pages en couleur</p>
         <a class="btn-amazon" href="https://www.amazon.fr/dp/B0HV4C4C3T" target="_blank" rel="noopener" data-amazon="Kaika" data-umami-event="amazon-kaika" data-umami-event-emplacement="fiche">Découvrir sur Amazon</a>
       </div>
@@ -641,6 +687,7 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
         <div><dt>Pour toi si</dt><dd>le Nord t’appelle, ses runes, et la force lente de ce qui repousse.</dd></div>
       </dl>
       <div class="achat">
+        <button type="button" class="btn-feuilleter" data-livre="Gróa" data-page="1">Feuilleter quelques pages</button>
         <p class="prix">14,90&nbsp;€ · 150 pages en couleur</p>
         <a class="btn-amazon" href="https://www.amazon.fr/dp/B0HTQXN67L" target="_blank" rel="noopener" data-amazon="Gróa" data-umami-event="amazon-groa" data-umami-event-emplacement="fiche">Découvrir sur Amazon</a>
       </div>
@@ -658,6 +705,7 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
         <div><dt>Pour toi si</dt><dd>tu as besoin d’un rythme où rien n’est en retard&nbsp;: chaque moment a son travail.</dd></div>
       </dl>
       <div class="achat">
+        <button type="button" class="btn-feuilleter" data-livre="Douze Lunes" data-page="1">Feuilleter quelques pages</button>
         <p class="prix">14,90&nbsp;€ · 150 pages en couleur</p>
         <a class="btn-amazon" href="https://www.amazon.fr/dp/B0HTXYSL51" target="_blank" rel="noopener" data-amazon="Douze Lunes" data-umami-event="amazon-douze-lunes" data-umami-event-emplacement="fiche">Découvrir sur Amazon</a>
       </div>
@@ -734,6 +782,25 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
     <div class="v-in">
       <video controls playsinline controlslist="nofullscreen nodownload" disablepictureinpicture preload="none"></video>
       <p class="v-titre"></p>
+    </div>
+  </dialog>
+
+  <dialog id="liseuse" aria-label="Feuilleter le carnet">
+    <div class="l-tete">
+      <p class="l-titre"><strong></strong> <span></span></p>
+      <div class="l-outils">
+        <button type="button" class="l-zoom" aria-pressed="false" aria-label="Zoomer">Zoom +</button>
+        <button type="button" class="l-fermer" aria-label="Fermer">×</button>
+      </div>
+    </div>
+    <div class="l-scene">
+      <button type="button" class="l-nav l-prec" aria-label="Page précédente">‹</button>
+      <div class="l-page"><img alt=""></div>
+      <button type="button" class="l-nav l-suiv" aria-label="Page suivante">›</button>
+    </div>
+    <div class="l-pied">
+      <span class="l-compte"></span>
+      <a class="btn-amazon l-amazon" href="#" target="_blank" rel="noopener">Découvrir sur Amazon</a>
     </div>
   </dialog>
 </section>
@@ -868,6 +935,22 @@ const FIL = [
   ["post-2.jpg","La lettre d’Amy","Première page"],
 ];
 
+/* Les pages à feuilleter, pour chaque carnet en vente. */
+const FEUILLETS = [
+  ["Couverture",                null],
+  ["La lettre d’Amy",           "p003-lettre-damy"],
+  ["Trois départs tout prêts",  "p010-trois-departs"],
+  ["Mes branches",              "p011-mes-branches"],
+  ["Bilan de la semaine 1",     "p015-bilan-semaine-1"],
+  ["Une journée",               "p017-une-journee"],
+  ["Bilan de mi-parcours",      "p119-bilan-mi-parcours"],
+];
+const LIVRES = {
+  "Kaika":       {cle:"kaika",       amazon:"https://www.amazon.fr/dp/B0HV4C4C3T"},
+  "Gróa":        {cle:"groa",        amazon:"https://www.amazon.fr/dp/B0HTQXN67L"},
+  "Douze Lunes": {cle:"douze-lunes", amazon:"https://www.amazon.fr/dp/B0HTXYSL51"},
+};
+
 /* ============================ fin du contenu ============================ */
 
 const SIGILS = {
@@ -923,6 +1006,69 @@ document.getElementById('films').innerHTML = MUSE.map((m,i) => `
     </div>
   </article>`).join('');
 
+/* ---------- la liseuse : feuilleter et zoomer ---------- */
+(function(){
+  const dlg = document.getElementById('liseuse');
+  if (!dlg) return;
+  const img = dlg.querySelector('.l-page img'), page = dlg.querySelector('.l-page');
+  const tStrong = dlg.querySelector('.l-titre strong'), tSpan = dlg.querySelector('.l-titre span');
+  const compte = dlg.querySelector('.l-compte'), amazon = dlg.querySelector('.l-amazon');
+  const bZoom = dlg.querySelector('.l-zoom');
+  let livre = 'Kaika', i = 0;
+  const src = (l, k) => {
+    const c = LIVRES[l].cle, f = FEUILLETS[k][1];
+    return f ? 'pages/' + c + '-' + f + '.jpg' : 'couvertures/' + c + '-couverture-hd.jpg';
+  };
+  const zoom = on => {
+    dlg.classList.toggle('zoom', on);
+    bZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bZoom.textContent = on ? 'Zoom −' : 'Zoom +';
+    bZoom.setAttribute('aria-label', on ? 'Dézoomer' : 'Zoomer');
+  };
+  const montrer = k => {
+    i = (k + FEUILLETS.length) % FEUILLETS.length;
+    zoom(false);
+    img.src = src(livre, i);
+    img.alt = livre + ' — ' + FEUILLETS[i][0];
+    tStrong.textContent = livre;
+    tSpan.textContent = FEUILLETS[i][0];
+    compte.textContent = (i + 1) + ' / ' + FEUILLETS.length;
+    amazon.href = LIVRES[livre].amazon;
+    amazon.dataset.umamiEvent = 'amazon-' + LIVRES[livre].cle;
+    amazon.dataset.umamiEventEmplacement = 'liseuse';
+    const n = new Image(); n.src = src(livre, (i + 1) % FEUILLETS.length);
+  };
+  const ouvrir = (l, k) => { livre = LIVRES[l] ? l : 'Kaika'; montrer(k || 0); dlg.showModal(); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-livre]');
+    if (b && !dlg.contains(b)) ouvrir(b.dataset.livre, +b.dataset.page);
+  });
+  dlg.querySelector('.l-prec').addEventListener('click', () => montrer(i - 1));
+  dlg.querySelector('.l-suiv').addEventListener('click', () => montrer(i + 1));
+  dlg.querySelector('.l-fermer').addEventListener('click', () => dlg.close());
+  bZoom.addEventListener('click', () => zoom(!dlg.classList.contains('zoom')));
+  img.addEventListener('click', e => {
+    const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    const on = !dlg.classList.contains('zoom'); zoom(on);
+    if (on) requestAnimationFrame(() => {
+      page.scrollLeft = img.offsetWidth * fx - page.clientWidth / 2;
+      page.scrollTop = img.offsetHeight * fy - page.clientHeight / 2;
+    });
+  });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') montrer(i - 1);
+    if (e.key === 'ArrowRight') montrer(i + 1);
+  });
+  let x0 = null;
+  page.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive:true});
+  page.addEventListener('touchend', e => {
+    if (x0 === null || dlg.classList.contains('zoom')) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) montrer(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+
 /* ---------- la visionneuse : la vidéo verticale au centre, sur fond de nuit ---------- */
 (function(){
   const dlg = document.getElementById('visionneuse');
@@ -944,11 +1090,16 @@ document.getElementById('films').innerHTML = MUSE.map((m,i) => `
   dlg.addEventListener('close', fermer);
 })();
 
-document.getElementById('fil-grille').innerHTML = FIL.map(([f,nom,leg]) => `
+const FIL_LIVRE = {"couv-kaika.jpg":["Kaika",0], "couv-groa.jpg":["Gróa",0], "couv-lunes.jpg":["Douze Lunes",0], "post-2.jpg":["Kaika",1]};
+document.getElementById('fil-grille').innerHTML = FIL.map(([f,nom,leg]) => {
+  const [livre,page] = FIL_LIVRE[f] || [null,0];
+  return `
   <figure>
+    ${livre ? `<button type="button" class="feuilleter-img" data-livre="${livre}" data-page="${page}" aria-label="Feuilleter ${livre}${page ? ', ' + nom : ''}">` : ''}
     <img src="${f}" alt="${nom} — ${leg}" loading="lazy">
+    ${livre ? `<span class="loupe" aria-hidden="true">Feuilleter</span></button>` : ''}
     <figcaption>${nom} · ${leg}</figcaption>
-  </figure>`).join('');
+  </figure>`;}).join('');
 
 /* ---------- la mesure des clics sortants ---------- */
 if (UMAMI_ID){
