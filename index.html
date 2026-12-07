@@ -388,7 +388,38 @@ footer{border-top:1px solid var(--voile); padding-block:54px 64px}
   position:relative; border:1px solid var(--voile); background:var(--nuit-2);
   aspect-ratio:9/16; overflow:hidden; max-width:100%;
 }
-.film video{width:100%; height:100%; object-fit:cover; display:block; background:#000}
+.film button.cadre{padding:0; margin:0; width:100%; cursor:pointer; font:inherit; color:inherit; display:block}
+.film .cadre img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease, filter .6s ease; filter:saturate(.95)}
+.film .cadre:hover img{transform:scale(1.03); filter:saturate(1.05)}
+.film .lecture{
+  position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%;
+  background:rgba(19,14,29,.62); border:1px solid rgba(201,162,74,.8);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); transition:background .3s, transform .3s;
+}
+.film .lecture::after{content:""; position:absolute; left:26px; top:20px; border-left:18px solid var(--or); border-top:12px solid transparent; border-bottom:12px solid transparent}
+.film .cadre:hover .lecture{background:rgba(19,14,29,.82); transform:scale(1.06)}
+
+/* la visionneuse */
+#visionneuse{
+  padding:0; border:0; background:transparent; max-width:100vw; max-height:100vh; width:100vw; height:100vh; margin:0;
+  display:none; place-items:center;
+}
+#visionneuse[open]{display:grid}
+#visionneuse::backdrop{background:rgba(10,7,16,.92); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+#visionneuse .v-in{position:relative; display:flex; flex-direction:column; align-items:center; gap:14px}
+#visionneuse video{
+  height:min(86vh, calc(100vw * 16 / 9 - 40px)); aspect-ratio:9/16; width:auto; max-width:calc(100vw - 32px);
+  background:#000; border:1px solid var(--voile); box-shadow:0 30px 80px rgba(0,0,0,.6); display:block;
+}
+#visionneuse .v-titre{
+  font-family:var(--f-label); font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--creme-doux); margin:0;
+}
+#visionneuse .v-fermer{
+  position:fixed; top:max(16px,env(safe-area-inset-top,0px)); right:max(16px,env(safe-area-inset-right,0px));
+  width:48px; height:48px; border-radius:50%; border:1px solid var(--voile); background:rgba(29,22,48,.85);
+  color:var(--creme); font-size:26px; line-height:1; cursor:pointer;
+}
+#visionneuse .v-fermer:hover{border-color:var(--or); color:var(--or)}
 .film .n{
   font-family:var(--f-label); font-size:10.5px; font-weight:700; letter-spacing:.2em;
   text-transform:uppercase; color:var(--violet);
@@ -698,6 +729,13 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
   <h2 style="font-size:clamp(28px,4.4vw,44px);line-height:1.16;margin-bottom:18px">Une voix, vingt-cinq secondes</h2>
   <p class="lede">La même narratrice revient, épisode après épisode. Une affirmation qui arrête le pouce, trois fragments, une phrase qui rassure, et une question laissée ouverte.</p>
   <div class="films" id="films"></div>
+  <dialog id="visionneuse" aria-label="Lecture de l’épisode">
+    <button type="button" class="v-fermer" aria-label="Fermer la vidéo">×</button>
+    <div class="v-in">
+      <video controls playsinline controlslist="nofullscreen nodownload" disablepictureinpicture preload="none"></video>
+      <p class="v-titre"></p>
+    </div>
+  </dialog>
 </section>
 
 <hr class="rule">
@@ -812,14 +850,14 @@ const UMAMI_ID = null;
 
 /* Les vidéos : fichier = null tant que l’épisode n’est pas monté. */
 const MUSE = [
-  {titre:"Éveiller sa spiritualité", phrase:"Il existe une connaissance qu’aucun livre ne peut te donner.", video:null,         image:null},
-  {titre:"Revenir à soi",            phrase:"Le retour à soi ne demande pas un grand voyage.",                video:"axe-2.mp4", image:"axe-2.jpg"},
-  {titre:"Activer son corps",        phrase:"Le corps ne demande pas de performance. Il demande du mouvement.",video:"axe-3.mp4", image:"axe-3.jpg"},
-  {titre:"Se connecter au vivant",   phrase:"Le vivant ne demande rien. Il attend juste que tu le remarques.", video:"axe-4.mp4", image:"axe-4.jpg"},
-  {titre:"Suivre la voie du cœur",   phrase:"Elle se construit dans les petits gestes qu’on choisit de faire.",video:"axe-5.mp4", image:"axe-5.jpg"},
-  {titre:"S’ouvrir à la méditation", phrase:"Laisser passer les pensées, sans les suivre.",                    video:"axe-6.mp4", image:"axe-6.jpg"},
-  {titre:"Explorer ses talents",     phrase:"Le geste créatif est une fin en soi.",                            video:"axe-7.mp4", image:"axe-7.jpg"},
-  {titre:"Se challenger",            phrase:"C’est là que quelque chose bouge.",                               video:"axe-8.mp4", image:"axe-8.jpg"},
+  {titre:"Éveiller sa spiritualité", phrase:"Il existe une connaissance qu’aucun livre ne peut te donner.", video:"videos/00-la-connaissance.mp4",            image:"muse-00-la-connaissance.jpg"},
+  {titre:"Revenir à soi",            phrase:"Le retour à soi ne demande pas un grand voyage.",                video:"videos/axe-2-revenir-a-soi.mp4",           image:"vignettes/axe-2-revenir-a-soi-vignette.jpg"},
+  {titre:"Activer son corps",        phrase:"Le corps ne demande pas de performance. Il demande du mouvement.",video:"videos/axe-3-activer-son-corps.mp4",       image:"vignettes/axe-3-activer-son-corps-vignette.jpg"},
+  {titre:"Se connecter au vivant",   phrase:"Le vivant ne demande rien. Il attend juste que tu le remarques.", video:"videos/axe-4-se-connecter-au-vivant.mp4",  image:"vignettes/axe-4-se-connecter-au-vivant-vignette.jpg"},
+  {titre:"Suivre la voie du cœur",   phrase:"Elle se construit dans les petits gestes qu’on choisit de faire.",video:"videos/axe-5-la-voie-du-coeur.mp4",        image:"vignettes/axe-5-la-voie-du-coeur-vignette.jpg"},
+  {titre:"S’ouvrir à la méditation", phrase:"Laisser passer les pensées, sans les suivre.",                    video:"videos/axe-6-s-ouvrir-a-la-meditation.mp4", image:"vignettes/axe-6-s-ouvrir-a-la-meditation-vignette.jpg"},
+  {titre:"Explorer ses talents",     phrase:"Le geste créatif est une fin en soi.",                            video:"videos/axe-7-explorer-ses-talents.mp4",     image:"vignettes/axe-7-explorer-ses-talents-vignette.jpg"},
+  {titre:"Se challenger",            phrase:"C’est là que quelque chose bouge.",                               video:"videos/axe-8-se-challenger.mp4",            image:"vignettes/axe-8-se-challenger-vignette.jpg"},
 ];
 
 /* Le fil : les trois couvertures et la première page. */
@@ -874,20 +912,37 @@ document.getElementById('etapes').innerHTML = ETAPES.map(([t,d],i) => `
 
 document.getElementById('films').innerHTML = MUSE.map((m,i) => `
   <article class="film">
-    <div class="cadre">${
-      m.video
-        ? `<video src="${m.video}" poster="${m.image}" controls preload="none" playsinline
-                 aria-label="La Muse, épisode ${i+1} : ${m.titre}"></video>`
-        : `<div style="display:grid;place-items:center;height:100%;color:#6F6377;
-                 font-family:var(--f-label);font-size:11px;letter-spacing:.18em;
-                 text-transform:uppercase">Déjà en ligne sur Instagram</div>`
-    }</div>
+    <button type="button" class="cadre" data-i="${i}" aria-label="Regarder l’épisode ${i+1} de La Muse : ${m.titre}">
+      <img src="${m.image}" alt="" loading="lazy">
+      <span class="lecture" aria-hidden="true"></span>
+    </button>
     <div>
       <span class="n">Épisode ${String(i+1).padStart(2,'0')}</span>
       <h3>${m.titre}</h3>
       <p>« ${m.phrase} »</p>
     </div>
   </article>`).join('');
+
+/* ---------- la visionneuse : la vidéo verticale au centre, sur fond de nuit ---------- */
+(function(){
+  const dlg = document.getElementById('visionneuse');
+  const vid = dlg.querySelector('video');
+  const titre = dlg.querySelector('.v-titre');
+  const ouvrir = i => {
+    const m = MUSE[i];
+    vid.src = m.video; vid.poster = m.image;
+    titre.textContent = 'Épisode ' + String(i+1).padStart(2,'0') + ' · ' + m.titre;
+    dlg.showModal();
+    vid.play().catch(() => {});
+  };
+  const fermer = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); };
+  document.getElementById('films').addEventListener('click', e => {
+    const b = e.target.closest('.cadre'); if (b) ouvrir(+b.dataset.i);
+  });
+  dlg.querySelector('.v-fermer').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', fermer);
+})();
 
 document.getElementById('fil-grille').innerHTML = FIL.map(([f,nom,leg]) => `
   <figure>
