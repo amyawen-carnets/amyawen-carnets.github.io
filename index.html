@@ -384,6 +384,15 @@ footer{border-top:1px solid var(--voile); padding-block:54px 64px}
 @media(min-width:600px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:980px){.films{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .film{min-width:0; display:flex; flex-direction:column; gap:12px}
+.series-onglets{display:flex; flex-wrap:wrap; gap:10px; margin-top:34px}
+.series-onglets button{
+  font-family:var(--f-label); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  min-height:44px; padding:10px 16px; background:transparent; color:var(--creme); border:1px solid var(--voile); cursor:pointer;
+}
+.series-onglets button:hover{border-color:var(--or); color:var(--or)}
+.series-onglets button[aria-selected="true"]{border-color:var(--or); color:var(--or); background:rgba(201,162,74,.08)}
+.series-intro{margin:22px 0 0; font-style:italic; color:var(--creme-doux); max-width:640px}
+.series-pied:empty{display:none}
 .film .cadre{
   position:relative; border:1px solid var(--voile); background:var(--nuit-2);
   aspect-ratio:9/16; overflow:hidden; max-width:100%;
@@ -773,10 +782,13 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
 </section>
 
 <section class="gutter" id="muse">
-  <p class="eyebrow">La Muse</p>
-  <h2 style="font-size:clamp(28px,4.4vw,44px);line-height:1.16;margin-bottom:18px">Une voix, vingt-cinq secondes</h2>
-  <p class="lede">La même narratrice revient, épisode après épisode. Une affirmation qui arrête le pouce, trois fragments, une phrase qui rassure, et une question laissée ouverte.</p>
-  <div class="films" id="films"></div>
+  <p class="eyebrow">Les séries d’Amy</p>
+  <h2 style="font-size:clamp(28px,4.4vw,44px);line-height:1.16;margin-bottom:18px">Une voix, épisode après épisode</h2>
+  <p class="lede">La même narratrice revient, une série après l’autre. Choisis un fil, et laisse-toi raconter.</p>
+  <div class="series-onglets" id="series-onglets" role="tablist" aria-label="Séries vidéo d’Amy"></div>
+  <p class="series-intro" id="series-intro"></p>
+  <div class="films" id="films" role="tabpanel"></div>
+  <div class="fil-pied series-pied" id="series-pied"></div>
   <dialog id="visionneuse" aria-label="Lecture de l’épisode">
     <button type="button" class="v-fermer" aria-label="Fermer la vidéo">×</button>
     <div class="v-in">
@@ -928,6 +940,12 @@ const MUSE = [
 ];
 
 /* Le fil : les trois couvertures et la première page. */
+const SERIES = [
+  {id:"axes",   nom:"Les huit axes",        intro:"Huit façons de revenir à soi. Une phrase qui arrête, trois fragments, une question laissée ouverte.", items:MUSE},
+  {id:"mots",   nom:"Le mot japonais",      intro:"Des mots japonais qui n’existent pas en français, et qui invitent à regarder autrement.", carnet:["Kaika","https://www.amazon.fr/dp/B0HV4C4C3T","amazon-kaika"], items:[{"titre": "Komorebi", "phrase": "Les Japonais ont un mot pour la lumière qui passe entre les feuilles.", "video": "videos-corrigees/kaika-mot-01-komorebi-v2.mp4", "image": "vignettes/kaika-mot-01-komorebi-vignette.jpg"}, {"titre": "Wabi-sabi", "phrase": "Un mot japonais pour la beauté de ce qui n’est pas parfait.", "video": "videos-corrigees/kaika-mot-02-wabi-sabi-v2.mp4", "image": "vignettes/kaika-mot-02-wabi-sabi-vignette.jpg"}, {"titre": "Ma", "phrase": "Les Japonais ont un mot pour le vide entre deux choses.", "video": "videos-corrigees/kaika-mot-03-ma-v2.mp4", "image": "vignettes/kaika-mot-03-ma-vignette.jpg"}, {"titre": "Mono no aware", "phrase": "Une expression japonaise pour ce pincement doux devant ce qui passe.", "video": "videos-corrigees/kaika-mot-04-mono-no-aware-v2.mp4", "image": "vignettes/kaika-mot-04-mono-no-aware-vignette.jpg"}, {"titre": "Ichigo ichie", "phrase": "Ce moment-ci n’arrivera qu’une fois. Les Japonais ont un mot pour ça.", "video": "videos-corrigees/kaika-mot-05-ichigo-ichie-v2.mp4", "image": "vignettes/kaika-mot-05-ichigo-ichie-vignette.jpg"}, {"titre": "Kintsugi", "phrase": "Au Japon, on répare ce qui est cassé avec de l’or.", "video": "videos-corrigees/kaika-mot-06-kintsugi-v2.mp4", "image": "vignettes/kaika-mot-06-kintsugi-vignette.jpg"}, {"titre": "Shinrin-yoku", "phrase": "Les Japonais ont un mot pour le simple fait d’aller en forêt.", "video": "videos-corrigees/kaika-mot-07-shinrin-yoku-v2.mp4", "image": "vignettes/kaika-mot-07-shinrin-yoku-vignette.jpg"}, {"titre": "Yūgen", "phrase": "Un mot japonais pour ce que tu ressens sans pouvoir le dire.", "video": "videos-corrigees/kaika-mot-09-yugen-v2.mp4", "image": "vignettes/kaika-mot-09-yugen-vignette.jpg"}, {"titre": "Tsundoku", "phrase": "Les Japonais ont un mot pour les livres achetés et jamais lus.", "video": "videos-corrigees/kaika-mot-10-tsundoku-v2.mp4", "image": "vignettes/kaika-mot-10-tsundoku-vignette.jpg"}, {"titre": "Natsukashii", "phrase": "Un mot japonais pour la joie d’un souvenir qui revient.", "video": "videos-corrigees/kaika-mot-11-natsukashii-v2.mp4", "image": "vignettes/kaika-mot-11-natsukashii-vignette.jpg"}, {"titre": "Nanakorobi yaoki", "phrase": "Tomber sept fois. Se relever huit.", "video": "videos-corrigees/kaika-mot-12-nanakorobi-yaoki-v2.mp4", "image": "vignettes/kaika-mot-12-nanakorobi-yaoki-vignette.jpg"}, {"titre": "Kaika", "phrase": "Il existe un mot japonais pour l’instant précis où une fleur s’ouvre.", "video": "videos-corrigees/kaika-mot-kaika-v2.mp4", "image": "couv-kaika.jpg"}]},
+  {id:"lunes",  nom:"Ta lune de naissance", intro:"Douze lunes, douze dons. Cherche le mois où tu es née.", carnet:["Douze Lunes","https://www.amazon.fr/dp/B0HTXYSL51","amazon-douze-lunes"], items:[{"titre": "Janvier · Lune du loup", "phrase": "Son don : l’instinct.", "video": "videos-corrigees/lune-01-janvier-v2.mp4", "image": "vignettes/lune-01-janvier-vignette.jpg"}, {"titre": "Février · Lune de la neige", "phrase": "Son don : la patience.", "video": "videos-corrigees/lune-02-fevrier-v2.mp4", "image": "vignettes/lune-02-fevrier-vignette.jpg"}, {"titre": "Mars · Lune du réveil", "phrase": "Son don : le renouveau.", "video": "videos-corrigees/lune-03-mars-v2.mp4", "image": "vignettes/lune-03-mars-vignette.jpg"}, {"titre": "Avril · Lune rose", "phrase": "Son don : l’audace douce.", "video": "videos-corrigees/lune-04-avril-v2.mp4", "image": "vignettes/lune-04-avril-vignette.jpg"}, {"titre": "Mai · Lune des fleurs", "phrase": "Son don : l’abondance.", "video": "videos-corrigees/lune-05-mai-v2.mp4", "image": "vignettes/lune-05-mai-vignette.jpg"}, {"titre": "Juin · Lune des fraises", "phrase": "Son don : la joie de savourer.", "video": "videos-corrigees/lune-06-juin-v2.mp4", "image": "vignettes/lune-06-juin-vignette.jpg"}, {"titre": "Juillet · Lune du cerf", "phrase": "Son don : la force tranquille.", "video": "videos-corrigees/lune-07-juillet-v2.mp4", "image": "vignettes/lune-07-juillet-vignette.jpg"}, {"titre": "Août · Lune de l’esturgeon", "phrase": "Son don : la sagesse profonde.", "video": "videos-corrigees/lune-08-aout-v2.mp4", "image": "vignettes/lune-08-aout-vignette.jpg"}, {"titre": "Septembre · Lune des récoltes", "phrase": "Son don : la générosité.", "video": "videos-corrigees/lune-09-septembre-v2.mp4", "image": "vignettes/lune-09-septembre-vignette.jpg"}, {"titre": "Octobre · Lune du chasseur", "phrase": "Son don : la clarté.", "video": "videos-corrigees/lune-10-octobre-v2.mp4", "image": "vignettes/lune-10-octobre-vignette.jpg"}, {"titre": "Novembre · Lune du castor", "phrase": "Son don : l’art de bâtir.", "video": "videos-corrigees/lune-11-novembre-v2.mp4", "image": "vignettes/lune-11-novembre-vignette.jpg"}, {"titre": "Décembre · Lune froide", "phrase": "Son don : la lumière intérieure.", "video": "videos-corrigees/lune-12-decembre-v2.mp4", "image": "vignettes/lune-12-decembre-vignette.jpg"}]},
+  {id:"runes",  nom:"Les 24 runes",         intro:"Trois runes à chaque épisode. Choisis-en une sans réfléchir : elle a un message pour toi.", carnet:["Gróa","https://www.amazon.fr/dp/B0HTQXN67L","amazon-groa"], items:[{"titre": "Fehu · Hagalaz · Tiwaz", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-1-v2.mp4", "image": "vignettes/runes-1-vignette.jpg"}, {"titre": "Uruz · Nauthiz · Berkano", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-2-v2.mp4", "image": "vignettes/runes-2-vignette.jpg"}, {"titre": "Thurisaz · Isa · Ehwaz", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-3-v2.mp4", "image": "vignettes/runes-3-vignette.jpg"}, {"titre": "Ansuz · Jera · Mannaz", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-4-v2.mp4", "image": "vignettes/runes-4-vignette.jpg"}, {"titre": "Raidho · Eihwaz · Laguz", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-5-v2.mp4", "image": "vignettes/runes-5-vignette.jpg"}, {"titre": "Kenaz · Perthro · Ingwaz", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-6-v2.mp4", "image": "vignettes/runes-6-vignette.jpg"}, {"titre": "Gebo · Algiz · Dagaz", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-7-v2.mp4", "image": "vignettes/runes-7-vignette.jpg"}, {"titre": "Wunjo · Sowilo · Othala", "phrase": "Parmi ces trois runes, une a un message pour toi.", "video": "videos-corrigees/runes-8-v2.mp4", "image": "vignettes/runes-8-vignette.jpg"}]},
+];
 const FIL = [
   ["couv-kaika.jpg","Kaika",      "Couverture"],
   ["couv-groa.jpg","Gróa",        "Couverture"],
@@ -993,9 +1011,15 @@ document.getElementById('etapes').innerHTML = ETAPES.map(([t,d],i) => `
     <div><h3>${t}</h3><p>${d}</p></div>
   </div>`).join('');
 
-document.getElementById('films').innerHTML = MUSE.map((m,i) => `
+let SERIE = SERIES[0];
+const echap = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function afficherSerie(id){
+  SERIE = SERIES.find(x => x.id === id) || SERIES[0];
+  document.querySelectorAll('#series-onglets button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === SERIE.id ? 'true' : 'false'));
+  document.getElementById('series-intro').textContent = SERIE.intro;
+  document.getElementById('films').innerHTML = SERIE.items.map((m,i) => `
   <article class="film">
-    <button type="button" class="cadre" data-i="${i}" aria-label="Regarder l’épisode ${i+1} de La Muse : ${m.titre}">
+    <button type="button" class="cadre" data-i="${i}" aria-label="Regarder l’épisode ${i+1} de ${echap(SERIE.nom)} : ${echap(m.titre)}">
       <img src="${m.image}" alt="" loading="lazy">
       <span class="lecture" aria-hidden="true"></span>
     </button>
@@ -1005,6 +1029,15 @@ document.getElementById('films').innerHTML = MUSE.map((m,i) => `
       <p>« ${m.phrase} »</p>
     </div>
   </article>`).join('');
+  const c = SERIE.carnet;
+  document.getElementById('series-pied').innerHTML = c ? `<a class="btn plein" href="${c[1]}" target="_blank" rel="noopener" data-amazon="${c[0]}" data-umami-event="${c[2]}" data-umami-event-emplacement="series">Le carnet ${c[0]} sur Amazon</a>` : '';
+}
+document.getElementById('series-onglets').innerHTML = SERIES.map(x =>
+  `<button type="button" role="tab" data-id="${x.id}" aria-selected="false">${x.nom}</button>`).join('');
+document.getElementById('series-onglets').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (b) afficherSerie(b.dataset.id);
+});
+afficherSerie('axes');
 
 /* ---------- la liseuse : feuilleter et zoomer ---------- */
 (function(){
@@ -1075,9 +1108,9 @@ document.getElementById('films').innerHTML = MUSE.map((m,i) => `
   const vid = dlg.querySelector('video');
   const titre = dlg.querySelector('.v-titre');
   const ouvrir = i => {
-    const m = MUSE[i];
+    const m = SERIE.items[i];
     vid.src = m.video; vid.poster = m.image;
-    titre.textContent = 'Épisode ' + String(i+1).padStart(2,'0') + ' · ' + m.titre;
+    titre.textContent = SERIE.nom + ' · Épisode ' + String(i+1).padStart(2,'0') + ' · ' + m.titre;
     dlg.showModal();
     vid.play().catch(() => {});
   };
