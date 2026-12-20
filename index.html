@@ -579,6 +579,15 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
 }
 .btn-amazon:hover{background:transparent; color:var(--or)}
 .btn-amazon::after{content:"↗"; font-size:15px; letter-spacing:0}
+.prochain{display:grid; gap:clamp(28px,5vw,64px); align-items:center}
+@media(min-width:760px){.prochain{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.prochain .couv{width:min(380px,78%); margin:0 auto; aspect-ratio:2/3; box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.prochain .couv img{width:100%; height:100%; object-fit:cover; display:block}
+.prochain h2{font-size:clamp(38px,6vw,64px); line-height:1.08; margin:0 0 6px}
+.prochain .promesse{font-style:italic; color:var(--or); font-size:clamp(19px,2.3vw,23px); margin:0 0 22px}
+.prochain .texte p:not([class]){margin:0 0 16px; color:var(--creme-doux); max-width:54ch}
+.prochain .texte strong{font-weight:600; color:var(--creme)}
+.prochain .btn{margin-top:10px}
 .commun{
   margin-top:26px; border:1px solid var(--voile); padding:clamp(20px,2.6vw,28px);
   display:grid; gap:10px; background:rgba(29,22,48,.6);
@@ -726,6 +735,24 @@ footer .marque-pied img{width:188px; height:auto; display:block; opacity:.9}
     <p class="eyebrow" style="margin:0">Dans les trois carnets</p>
     <p><strong>Trois branches</strong> à choisir parmi trente défis, en version pleine ou douce · <strong>une question par jour</strong>, jamais deux fois la même · <strong>une graine du jour</strong> · <strong>un rituel et une expédition</strong> par semaine · <strong>un bilan</strong> qui révèle une fleur à colorier.</p>
     <p>Cinq minutes par jour, à ton rythme, sans culpabilité. Ici, aucune série ne se casse.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- Le prochain carnet. Le jour de la sortie : le déplacer dans « Trois carnets » et renseigner son lien dans CARNETS. -->
+<section class="gutter" id="ankura">
+  <div class="prochain">
+    <div class="couv"><img src="couv-ankura.jpg" alt="Couverture du carnet guidé Ankura, 90 jours pour germer, d’Amy Awen : une femme de dos en sari, deux paons, un lac au soleil levant" width="760" height="1140" loading="lazy"></div>
+    <div class="texte">
+      <p class="eyebrow">Prochain carnet · bientôt</p>
+      <h2>Ankura</h2>
+      <p class="promesse">90 jours pour germer</p>
+      <p>En sanskrit, <em>ankura</em>, c’est la jeune pousse&nbsp;: ce qui sort de terre là où, la veille, on ne voyait rien.</p>
+      <p>Treize semaines en Inde, de la graine au lotus, en passant par la mousson, le banian et les lampes posées sur l’eau. <strong>Pour toi si tu sens que quelque chose pousse en toi, sans savoir encore quoi.</strong></p>
+      <p>Il sortira bientôt, avec la saga de Radha et Krishna que je raconte sur ma chaîne YouTube.</p>
+      <a class="btn" href="https://www.youtube.com/@AmyAwen" target="_blank" rel="noopener" data-umami-event="youtube-saga">Suivre la saga sur YouTube</a>
+    </div>
   </div>
 </section>
 
@@ -904,7 +931,7 @@ const CARNETS = [
   {nom:"Gróa",        univers:"Nord · runes · völva",       promesse:"90 jours pour grandir",            teinte:"#6E8CA8", lien:"https://www.amazon.fr/dp/B0HTQXN67L", sigil:"rune"},
   {nom:"Douze Lunes", univers:"Lunes · peuples du Nord",    promesse:"90 jours au rythme des lunes",     teinte:"#C9A24A", lien:"https://www.amazon.fr/dp/B0HTXYSL51", sigil:"lunes"},
   {nom:"Tupu",        univers:"Polynésie · navigateurs",    promesse:"90 jours pour grandir",            teinte:"#4FA3A0", lien:null, sigil:"etoile"},
-  {nom:"Ankura",      univers:"Inde",                       promesse:"90 jours pour éclore",             teinte:"#C98A3A", lien:null, sigil:"lotus"},
+  {nom:"Ankura",      univers:"Inde",                       promesse:"90 jours pour germer",             teinte:"#C98A3A", lien:null, sigil:"lotus"},
   {nom:"Chipua",      univers:"Afrique",                    promesse:"90 jours pour bourgeonner",        teinte:"#B5723F", lien:null, sigil:"baobab"},
   {nom:"Banksia",     univers:"Australie · renaître du feu",promesse:"90 jours pour renaître",           teinte:"#C2553A", lien:null, sigil:"flamme"},
   {nom:"Fás",         univers:"Celte · Irlande",            promesse:"90 jours pour pousser",            teinte:"#6E9A62", lien:null, sigil:"triskele"},
